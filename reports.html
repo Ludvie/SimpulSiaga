@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan | Simpul Siaga</title>
+  <link rel="stylesheet" href="assets/app-shell.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img class="brand-logo" src="assets/simpul-siaga-logo.svg" alt=""><div><h1>SIMPUL SIAGA</h1><p>Alat bantu pemilihan pemuda penghubung</p></div></div><div class="topmeta"><div><strong>MODE DEMO · TANPA SERVER</strong><span>Pengguna demo · Admin Desa</span></div><button type="button" class="demo-logout">Keluar</button></div></header>
+<nav class="app-nav" aria-label="Navigasi utama"><a href="dashboard.html" data-nav="dashboard.html"><span>⌂</span>Dashboard</a><a href="projects.html" data-nav="projects.html"><span>▦</span>Proyek</a><a href="datasets.html" data-nav="datasets.html"><span>▤</span>Data &amp; versi</a><a href="index.html" data-nav="index.html"><span>⌘</span>Analisis</a><a href="reports.html" data-nav="reports.html"><span>▧</span>Laporan</a><a href="users.html" data-nav="users.html"><span>♙</span>Pengguna &amp; peran</a></nav>
+<main class="page-content">
+  <section class="page-heading"><div><h1>Laporan &amp; riwayat</h1><p>Eksekusi analisis yang tersimpan di browser ini dan ringkasan output.</p></div><div class="heading-actions"><a class="primary-action" href="index.html">Jalankan analisis baru</a></div></section>
+  <div data-message hidden></div>
+  <section class="surface">
+    <h2>Riwayat analisis lokal</h2>
+    <div class="notice" style="margin-bottom:14px">Riwayat ini disimpan lokal pada browser/perangkat ini. Tidak ada sinkronisasi akun, server, atau berbagi laporan.</div>
+    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Waktu</th><th>Penghubung (k)</th><th>Ulangan</th><th>Jangkauan CELF 60 menit</th><th>Penyimpanan</th></tr></thead><tbody id="report-list"><tr><td colspan="5">Memuat riwayat…</td></tr></tbody></table></div>
+  </section>
+  <section class="content-grid" style="margin-top:16px">
+    <article class="surface span-6"><h2>Ekspor laporan</h2><p class="small" style="font-size:13px;line-height:1.6">Untuk hasil terbaru, buka halaman Analisis lalu gunakan tombol <strong>Cetak Laporan &amp; Kartu Siaga</strong>. Dialog browser dapat menyimpan halaman sebagai PDF.</p><a class="secondary-action" href="index.html">Buka hasil analisis</a></article>
+    <article class="surface span-6"><h2>Bagian laporan</h2><p class="small" style="font-size:13px;line-height:1.8">Ringkasan parameter dan metrik, perbandingan metode, grafik jangkauan, serta kartu siaga untuk penghubung terpilih. Semua output berasal dari simulasi lokal.</p></article>
+  </section>
+</main>
+<footer class="page-footer">Hasil simulasi bukan peringatan otomatis dan perlu diverifikasi oleh perangkat desa.</footer>
+<script src="assets/app-shell.js"></script>
+</body>
+</html>

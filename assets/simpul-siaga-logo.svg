@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 780" role="img" aria-labelledby="title">
+  <title id="title">Logo Simpul Siaga</title>
+  <g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M383 303 383 225M280 355 211 355M500 355 570 355M330 450 294 500M440 450 478 500" stroke-width="9"/>
+    <path d="M164 229A285 285 0 0 1 276 123M504 123A285 285 0 0 1 616 229M122 405A285 285 0 0 0 167 520M613 520A285 285 0 0 0 658 405M274 622A285 285 0 0 0 506 622" stroke-width="26"/>
+  </g>
+  <g fill="#ffe600" stroke="#111" stroke-linecap="round" stroke-linejoin="round" stroke-width="10">
+    <path d="M166 229A285 285 0 0 1 276 123" fill="none" stroke-width="26"/>
+    <path d="M504 123A285 285 0 0 1 616 229" fill="none" stroke-width="26"/>
+    <path d="M122 405A285 285 0 0 0 167 520" fill="none" stroke-width="26"/>
+    <path d="M613 520A285 285 0 0 0 658 405" fill="none" stroke-width="26"/>
+    <path d="M274 622A285 285 0 0 0 506 622" fill="none" stroke-width="26"/>
+  </g>
+  <g fill="#111">
+    <rect x="320" y="95" width="140" height="116" rx="18"/>
+    <rect x="86" y="294" width="148" height="132" rx="18"/>
+    <rect x="546" y="294" width="148" height="132" rx="18"/>
+    <rect x="151" y="500" width="174" height="112" rx="20"/>
+    <rect x="455" y="500" width="174" height="112" rx="20"/>
+  </g>
+  <g fill="#ffe600">
+    <rect x="354" y="121" width="27" height="27" rx="2"/><rect x="397" y="121" width="27" height="27" rx="2"/>
+    <rect x="354" y="161" width="27" height="27" rx="2"/><rect x="397" y="161" width="27" height="27" rx="2"/>
+    <rect x="124" y="324" width="28" height="28" rx="2"/><rect x="166" y="324" width="28" height="28" rx="2"/>
+    <rect x="124" y="366" width="28" height="28" rx="2"/><rect x="166" y="366" width="28" height="28" rx="2"/>
+    <rect x="572" y="324" width="28" height="28" rx="2"/><rect x="614" y="324" width="28" height="28" rx="2"/>
+    <rect x="572" y="366" width="28" height="28" rx="2"/><rect x="614" y="366" width="28" height="28" rx="2"/>
+    <rect x="222" y="525" width="29" height="29" rx="2"/><rect x="264" y="525" width="29" height="29" rx="2"/>
+    <rect x="222" y="567" width="29" height="29" rx="2"/><rect x="264" y="567" width="29" height="29" rx="2"/>
+    <rect x="529" y="525" width="29" height="29" rx="2"/><rect x="571" y="525" width="29" height="29" rx="2"/>
+    <rect x="529" y="567" width="29" height="29" rx="2"/><rect x="571" y="567" width="29" height="29" rx="2"/>
+    <circle cx="390" cy="382" r="60"/>
+  </g>
+  <circle cx="390" cy="382" r="66" fill="none" stroke="#111" stroke-width="9"/>
+</svg>

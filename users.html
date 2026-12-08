@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengguna &amp; Peran | Simpul Siaga</title>
+  <link rel="stylesheet" href="assets/app-shell.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img class="brand-logo" src="assets/simpul-siaga-logo.svg" alt=""><div><h1>SIMPUL SIAGA</h1><p>Alat bantu pemilihan pemuda penghubung</p></div></div><div class="topmeta"><div><strong>MODE DEMO · TANPA SERVER</strong><span>Pengguna demo · Admin Desa</span></div><button type="button" class="demo-logout">Keluar</button></div></header>
+<nav class="app-nav" aria-label="Navigasi utama"><a href="dashboard.html" data-nav="dashboard.html"><span>⌂</span>Dashboard</a><a href="projects.html" data-nav="projects.html"><span>▦</span>Proyek</a><a href="datasets.html" data-nav="datasets.html"><span>▤</span>Data &amp; versi</a><a href="index.html" data-nav="index.html"><span>⌘</span>Analisis</a><a href="reports.html" data-nav="reports.html"><span>▧</span>Laporan</a><a href="users.html" data-nav="users.html"><span>♙</span>Pengguna &amp; peran</a></nav>
+<main class="page-content">
+  <section class="page-heading"><div><h1>Pengguna &amp; peran</h1><p>Gambaran pembagian akses yang direncanakan untuk produk lengkap.</p></div></section>
+  <div class="notice warning" style="margin-bottom:17px"><strong>Hanya ilustrasi.</strong> Login demo tidak mengautentikasi pengguna. Tabel peran di bawah bukan sistem izin dan tidak membatasi akses.</div>
+  <section class="content-grid">
+    <article class="surface span-4"><div class="role-card"><span class="role-icon">A</span><div><h2>Admin Desa</h2><p class="small">Mengelola proyek, dataset, pengguna, dan melihat laporan.</p><span class="badge">Peran contoh</span></div></div></article>
+    <article class="surface span-4"><div class="role-card"><span class="role-icon">O</span><div><h2>Operator</h2><p class="small">Mengunggah data, menjalankan simulasi, dan menyiapkan laporan.</p><span class="badge">Peran contoh</span></div></div></article>
+    <article class="surface span-4"><div class="role-card"><span class="role-icon">P</span><div><h2>Pembaca</h2><p class="small">Melihat ringkasan dan laporan tanpa mengubah data proyek.</p><span class="badge">Peran contoh</span></div></div></article>
+    <section class="surface span-12"><h2>Daftar pengguna (data contoh)</h2><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Nama tampilan</th><th>Wilayah</th><th>Peran contoh</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Pengguna Demo</td><td>Desa Sukamaju</td><td>Admin Desa</td><td><span class="badge green">Aktif · demo</span></td></tr>
+      <tr><td>Operator Contoh</td><td>Desa Sukamaju</td><td>Operator</td><td><span class="badge green">Aktif · demo</span></td></tr>
+      <tr><td>Pembaca Contoh</td><td>Desa Cempaka</td><td>Pembaca</td><td><span class="badge gray">Contoh</span></td></tr>
+    </tbody></table></div></section>
+  </section>
+</main>
+<footer class="page-footer">Sistem produksi memerlukan autentikasi dan pemeriksaan izin di server; UI demo tidak menggantikannya.</footer>
+<script src="assets/app-shell.js"></script>
+</body>
+</html>

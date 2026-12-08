@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Simpul Siaga</title>
+  <link rel="stylesheet" href="assets/app-shell.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img class="brand-logo" src="assets/simpul-siaga-logo.svg" alt=""><div><h1>SIMPUL SIAGA</h1><p>Alat bantu pemilihan pemuda penghubung</p></div></div>
+  <div class="topmeta"><div><strong>MODE DEMO · TANPA SERVER</strong><span>Pengguna demo · Admin Desa</span></div><button type="button" class="demo-logout">Keluar</button></div>
+</header>
+<nav class="app-nav" aria-label="Navigasi utama">
+  <a href="dashboard.html" data-nav="dashboard.html"><span>⌂</span>Dashboard</a><a href="projects.html" data-nav="projects.html"><span>▦</span>Proyek</a><a href="datasets.html" data-nav="datasets.html"><span>▤</span>Data &amp; versi</a><a href="index.html" data-nav="index.html"><span>⌘</span>Analisis</a><a href="reports.html" data-nav="reports.html"><span>▧</span>Laporan</a><a href="users.html" data-nav="users.html"><span>♙</span>Pengguna &amp; peran</a>
+</nav>
+<main class="page-content">
+  <section class="page-heading">
+    <div><h1>Selamat datang, Pengguna Demo</h1><p>Ringkasan ruang kerja Simpul Siaga untuk membantu kesiapsiagaan banjir di wilayah.</p></div>
+    <div class="heading-actions"><a class="secondary-action" href="projects.html">Kelola proyek</a><a class="primary-action" href="index.html">Mulai analisis</a></div>
+  </section>
+  <div class="notice warning" style="margin-bottom:16px"><strong>Lingkungan demonstrasi</strong> Semua nama, akun, wilayah, dan status pada layar ini merupakan contoh. Perubahan hanya disimpan lokal di peramban ini.</div>
+  <section class="content-grid">
+    <article class="stat-card span-3"><span>Total proyek</span><strong id="dashboard-project-count">—</strong><small>Proyek contoh dan lokal</small></article>
+    <article class="stat-card span-3"><span>Proyek aktif</span><strong id="dashboard-active-count">—</strong><small>Siap dipilih untuk demo</small></article>
+    <article class="stat-card span-3"><span>Dataset dimuat</span><strong>—</strong><small>Unggah CSV dari halaman Analisis</small></article>
+    <article class="stat-card span-3"><span>Analisis tersimpan</span><strong id="dashboard-report-count">Lokal</strong><small>Riwayat di peramban saja</small></article>
+    <section class="surface span-8">
+      <h2>Proyek terbaru</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Nama proyek</th><th>Wilayah</th><th>Versi data</th><th>Status</th></tr></thead><tbody id="dashboard-projects"><tr><td colspan="4">Memuat daftar proyek demo…</td></tr></tbody></table></div>
+    </section>
+    <section class="surface span-4">
+      <h2>Akses cepat</h2>
+      <div style="display:grid;gap:9px">
+        <a class="secondary-action" href="projects.html">＋ Buat / pilih proyek</a>
+        <a class="secondary-action" href="datasets.html">▤ Lihat versi data</a>
+        <a class="secondary-action" href="reports.html">▧ Riwayat dan laporan</a>
+        <a class="secondary-action" href="users.html">♙ Lihat peran demo</a>
+      </div>
+    </section>
+    <section class="surface span-7">
+      <h2>Alur kerja</h2>
+      <div class="content-grid">
+        <div class="role-card span-6"><span class="role-icon">1</span><div><strong>Pilih proyek</strong><p class="small">Pisahkan data berdasarkan wilayah atau kegiatan.</p></div></div>
+        <div class="role-card span-6"><span class="role-icon">2</span><div><strong>Kelola dataset</strong><p class="small">Unggah kedua berkas CSV dari halaman analisis untuk memulai.</p></div></div>
+        <div class="role-card span-6"><span class="role-icon">3</span><div><strong>Jalankan analisis</strong><p class="small">Bandingkan rekomendasi penghubung dan jangkauan.</p></div></div>
+        <div class="role-card span-6"><span class="role-icon">4</span><div><strong>Tinjau laporan</strong><p class="small">Cetak ringkasan atau kartu siaga dari hasil lokal.</p></div></div>
+      </div>
+    </section>
+    <section class="surface span-5">
+      <h2>Catatan prototipe</h2>
+      <p class="small" style="font-size:13px;line-height:1.7">Tampilan ini menggambarkan alur produk lengkap, tetapi belum terhubung ke server. Login tanpa akun/kata sandi hanya membuka mode demo dan bukan kontrol akses.</p>
+      <a class="action-link" href="reports.html">Lihat batasan penyimpanan</a>
+    </section>
+  </section>
+</main>
+<footer class="page-footer">Simpul Siaga · Prototype UI · Tidak ada akun atau autentikasi sungguhan</footer>
+<script src="assets/app-shell.js"></script>
+</body>
+</html>

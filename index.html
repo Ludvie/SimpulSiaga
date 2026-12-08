@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simpul Siaga | Prototipe</title>
+<link rel="stylesheet" href="assets/app-shell.css">
+<style>
+:root{--yellow:#ffff00;--ink:#151515;--muted:#666;--line:#d8d8d8;--soft:#f5f5f0;--grey:#8b929b;--green:#1d6b45;--red:#a12a2a}
+*{box-sizing:border-box}
+body{margin:0;background:#ecece7;color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:16px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1.5px solid var(--ink);background:var(--yellow);color:var(--ink);font-weight:bold;padding:10px 13px;border-radius:3px}
+button:disabled{opacity:.55;cursor:wait}
+.topbar{background:var(--ink);color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:5px solid var(--yellow)}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:36px;height:36px;border:2px solid var(--yellow);display:grid;place-items:center;color:var(--yellow);font-weight:bold;font-size:20px}.brand h1{font-size:22px;margin:0;letter-spacing:.4px}.brand p{margin:2px 0 0;color:#d5d5d5;font-size:13px}.topmeta{font-size:13px;color:#e8e8e8;text-align:right}.topmeta strong{display:block;color:var(--yellow);font-size:15px}
+main{max-width:1600px;margin:0 auto;padding:16px;display:grid;grid-template-columns:300px minmax(430px,1fr) 370px;gap:14px;align-items:start}
+.panel{background:white;border:1px solid #c8c8c1;box-shadow:0 2px 0 rgba(0,0,0,.04);min-width:0}
+.panel-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fbfbf8}
+.panel-head h2{font-size:17px;margin:0}.step{font-size:12px;font-weight:bold;background:var(--yellow);padding:4px 7px;border:1px solid var(--ink)}
+.panel-body{padding:13px}
+.field-label{display:block;font-weight:bold;margin:0 0 6px;font-size:14px}
+.small{font-size:12px;color:var(--muted);line-height:1.35}
+.upload-box{border:1px dashed #777;padding:10px;margin-bottom:9px;background:#fcfcf8}.upload-box strong{display:block;margin-bottom:5px}.upload-box input{width:100%;font-size:12px;margin-top:5px}
+.button-row{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0 14px}.button-row button{font-size:13px;padding:9px 6px}.button-secondary{background:white}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 15px}.stat{border:1px solid var(--line);padding:8px;background:#fafaf6}.stat strong{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.form-grid label{font-weight:bold;font-size:13px}.form-grid input{width:100%;padding:8px;border:1px solid #aaa;margin-top:4px;background:white}.fixed-param{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #ccc;font-size:13px}.fixed-param:last-child{border:0}.run{width:100%;margin-top:13px;padding:13px;font-size:16px}
+.status{margin-top:10px;padding:9px;border-left:4px solid var(--yellow);background:#fffef0;font-size:13px;line-height:1.35}.status.error{border-color:var(--red);background:#fff3f3}.status.success{border-color:var(--green);background:#f1fbf5}
+.error-list{font-size:12px;color:var(--red);padding-left:18px;margin:7px 0 0;max-height:110px;overflow:auto}
+.center-panel .panel-body{padding:10px}.map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 9px}.map-toolbar label{font-size:13px;font-weight:bold}.map-toolbar select{padding:6px;border:1px solid #aaa;background:white}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#555}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid #333}.dot.normal{background:#cbd0d8}.dot.selected{background:var(--yellow)}.dot.isolated{background:#858d98}
+#network{width:100%;height:auto;display:block;background:#fbfbf8;border:1px solid #e1e1dc;min-height:400px}.node-info{min-height:32px;margin-top:8px;padding:7px 9px;background:#f5f5f0;border:1px solid #e0e0d9;font-size:13px}.map-note{margin-top:8px;font-size:12px;color:#666}
+.right-panel .panel-body{padding:12px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{border:1px solid #bbb;padding:10px;background:#fffef0}.metric .value{font-size:28px;font-weight:bold;display:block}.metric .caption{font-size:12px;color:#555}.metric.secondary{background:#f6f6f3}.section-title{font-weight:bold;font-size:14px;margin:14px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #ddd;padding:7px 5px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f4f4ef;font-weight:bold}.highlight-row{background:#fffed8;font-weight:bold}.muted-row{color:#777}
+#curve{width:100%;height:130px;border:1px solid #e0e0da;background:#fbfbf8;display:block}.axis-labels{display:flex;justify-content:space-between;font-size:11px;color:#666;margin-top:3px}
+.connector-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}.connector{border:1px solid #ddd;padding:7px 8px;display:flex;justify-content:space-between;gap:8px;font-size:13px}.connector strong{background:var(--yellow);padding:1px 4px}.target-groups{display:grid;grid-template-columns:1fr;gap:6px;max-height:190px;overflow:auto}.target-group{border:1px solid #ddd;padding:7px}.target-group-head{font-size:13px;font-weight:bold;margin-bottom:5px}.target-row{font-size:12px;padding:3px 0;border-top:1px dotted #ddd;display:flex;justify-content:space-between;gap:8px}.target-row em{font-style:normal;color:#666}.target-row .iso{font-weight:bold;color:#555}.isolated-list{display:flex;flex-wrap:wrap;gap:5px;max-height:80px;overflow:auto}.isolated-pill{font-size:12px;border:1px solid #aaa;background:#e9eaec;padding:3px 6px}.download{width:100%;margin-top:12px;background:var(--ink);color:white;border-color:var(--ink)}.download:disabled{background:#888}
+.footnote{max-width:1600px;margin:0 auto;padding:0 16px 18px;color:#555;font-size:12px;line-height:1.4}.footnote strong{color:#222}.warning{margin-top:9px;border:1px solid #d6a500;background:#fffbe3;padding:9px;font-size:12px;line-height:1.4}.warning strong{display:block;margin-bottom:3px}
+@media(max-width:1120px){main{grid-template-columns:270px minmax(380px,1fr)}.right-panel{grid-column:1/-1}.right-panel .panel-body{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.right-panel .metric-grid,.right-panel .section-title,.right-panel .table-wrap,.right-panel #curve,.right-panel .axis-labels,.right-panel .warning,.right-panel .download{grid-column:1/-1}}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:9px}.right-panel{grid-column:auto}.right-panel .panel-body{display:block}.topbar{padding:12px}.topmeta{display:none}#network{min-height:320px}.footnote{padding:0 10px 15px}}
+:root{--yellow:#ffe600;--ink:#35245b;--muted:#82799a;--line:#eeeaf6;--soft:#f5f2fb;--grey:#8b829d;--green:#23845b;--red:#bd5260;--purple:#7545e8;--deep-purple:#542bb5}
+body{background:#f2effa;color:#35245b;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px}
+.topbar{background:#fff;color:#35245b;padding:18px 26px;border:0;box-shadow:0 5px 24px rgba(67,43,122,.07)}
+.brand{gap:14px}.brandmark{display:none}.brand-logo{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:14px;padding:3px;box-shadow:0 3px 12px rgba(57,36,101,.12)}
+.brand h1{font-size:20px;letter-spacing:.3px;color:#422478}.brand p{color:#82799a;font-size:13px}.topmeta{font-size:12px;color:#7a7190;background:#f6f2ff;padding:9px 14px;border-radius:12px;text-align:right}.topmeta strong{color:#7042dc;font-size:13px}
+main{max-width:1700px;padding:20px;gap:18px;grid-template-columns:300px minmax(430px,1fr) 370px}
+.panel{border:0;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(66,42,120,.08)}
+.panel-head{padding:15px 17px;border-color:#efecf6;background:#fff}.panel-head h2{font-size:15px;color:#3d2869}.step{color:#6b3ed3;background:#f0e9ff;border:0;border-radius:8px;padding:5px 9px}
+.panel-body{padding:15px}.field-label{font-size:13px}.small{color:#82799a}.upload-box{border:1px dashed #d9d0eb;border-radius:12px;padding:11px;background:#faf9fd}.upload-box input{font-family:inherit;color:#645a78}
+main>.panel:first-child{background:linear-gradient(165deg,#8154ef 0%,#6336c7 100%);color:#fff}
+main>.panel:first-child .panel-head{background:transparent;border-color:rgba(255,255,255,.2)}
+main>.panel:first-child .panel-head h2,main>.panel:first-child .section-title,main>.panel:first-child .upload-box strong{color:#fff}
+main>.panel:first-child .step{background:rgba(255,255,255,.18);color:#fff}
+main>.panel:first-child .small{color:#e7dcff}
+main>.panel:first-child .upload-box{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.1)}
+main>.panel:first-child .stats .stat{background:rgba(255,255,255,.13)}
+main>.panel:first-child .stat strong,main>.panel:first-child .stat span{color:#fff}
+main>.panel:first-child .section-title{border-color:rgba(255,255,255,.2)}
+main>.panel:first-child .fixed-param{border-color:rgba(255,255,255,.2)}
+main>.panel:first-child .fixed-param span,main>.panel:first-child .fixed-param strong{color:#fff}
+main>.panel:first-child .status{color:#493478}
+main>.panel:first-child .error-list{color:#ffe2e6}
+.button-row{gap:8px}.button-row button,button{border:0;border-radius:10px;background:#7545e8;color:#fff;box-shadow:0 3px 8px rgba(91,49,185,.16);transition:transform .15s,background .15s}.button-row button:hover,button:hover{background:#6335d0;transform:translateY(-1px)}.button-row .button-secondary{background:#f0eaff;color:#6440b0;box-shadow:none}.button-row .button-secondary:hover{background:#e5d9ff}
+.stats{gap:8px}.stat{border:0;border-radius:11px;padding:10px;background:#f7f4fd}.stat strong{font-size:21px;color:#5531a4}.stat span{color:#82799a}
+.form-grid label{color:#f5f0ff}.form-grid input{border:1px solid #e6def4;border-radius:8px;color:#35245b}
+.section-title{font-size:13px;color:#53358f;border-color:#eeeaf6}.fixed-param{border-color:rgba(255,255,255,.2)}.run{background:#ffe600;color:#43277d;box-shadow:none;font-size:14px}.run:hover{background:#f5d900}
+.status{border:0;border-left:4px solid #9770ee;border-radius:9px;background:#f3edff;color:#4b3678}.status.success{background:#eaf8f0}.status.error{background:#fff0f1}.error-list{color:#ffe2e6}
+.center-panel .panel-body,.right-panel .panel-body{padding:15px}.map-toolbar select{border:1px solid #e4def0;border-radius:8px;color:#4c3b70}.legend{color:#82799a}
+#network{border:1px solid #efecf6;border-radius:12px;background:#fbfaff;min-height:400px}.node-info{border:0;border-radius:9px;background:#f3effb;color:#554576}.map-note{color:#82799a}
+.metric{border:0;border-radius:13px;background:#f0eaff}.metric .value{font-size:26px;color:#6840cb}.metric .caption{color:#82799a}.metric.secondary{background:#f7f5fb}
+.table-wrap{border:1px solid #eeeaf6;border-radius:10px;overflow-x:auto}table{font-size:11px}th,td{border-color:#f0edf5;padding:8px 6px}th{background:#f7f4fc;color:#655585}.highlight-row{background:#f0eaff;color:#51328f}.muted-row{color:#82799a}
+#curve{border:1px solid #eeeaf6;border-radius:10px;background:#fbfaff}.axis-labels{color:#82799a}
+.connector{border:1px solid #eeeaf6;border-radius:9px;background:#fcfbfe}.connector strong{background:#e9ddff;color:#5c35ad;border-radius:4px}
+.target-group{border:1px solid #eeeaf6;border-radius:10px;background:#fcfbfe}.target-row{border-color:#f0edf5}.target-row em{color:#82799a}.isolated-pill{border:1px solid #e4def0;border-radius:999px;background:#f5f2fb;color:#675981}
+.download{background:#6840cb;color:white}.download:hover{background:#5532b0}.download:disabled{background:#aaa1ba}
+.warning{border:1px solid #f1dc84;border-radius:10px;background:#fff9df;color:#6f5920}
+.footnote{padding:0 20px 20px;color:#82799a}.footnote strong{color:#52348c}
+@media(max-width:1120px){main{grid-template-columns:270px minmax(380px,1fr)}}
+@media(max-width:760px){.topbar{padding:12px 14px}.brand-logo{width:42px;height:42px}.brand h1{font-size:17px}main{grid-template-columns:1fr;gap:12px;padding:12px}.panel{border-radius:14px}.right-panel .panel-body{display:block}}
+body{background:#d7d2f1;color:#35245b}
+.topbar{min-height:92px;background:linear-gradient(105deg,#9485c5 0%,#b4a9d8 42%,#c9c1e7 100%);color:#fff;border:0;box-shadow:none;padding:17px 30px}
+.brand h1{color:#fff}.brand p{color:#f0ebff}
+.topmeta{background:#4b347f;color:#eee8ff;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 15px}
+.topmeta strong{color:#fff}
+main{align-items:stretch}
+.panel{background:#fff;border:0;box-shadow:0 8px 25px rgba(54,36,99,.1)}
+.panel-head{background:#fff;border-color:#efecf6}
+main>.panel:first-child{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;background:linear-gradient(180deg,#51378d 0%,#382365 100%);color:#fff;border:0;box-shadow:0 12px 28px rgba(55,35,102,.2)}
+main>.panel:first-child .panel-head{background:transparent}
+main>.panel:first-child .upload-box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
+main>.panel:first-child .stats .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.09);box-shadow:none}
+main>.panel:first-child .button-row .button-secondary{background:#e8e2f6;color:#4f3687}
+main>.panel:first-child .run{background:#ef5c83;color:#fff}
+.center-panel{background:#fff}
+.right-panel{background:linear-gradient(165deg,#452878 0%,#301a5e 100%);color:#fff}
+.right-panel .panel-head{background:transparent;border-color:rgba(255,255,255,.15)}
+.right-panel .panel-head h2,.right-panel .section-title{color:#fff}
+.right-panel .step{background:rgba(255,255,255,.14);color:#fff}
+.right-panel .section-title{border-color:rgba(255,255,255,.17)}
+.right-panel .small,.right-panel .metric .caption,.right-panel .axis-labels{color:#d8ccec}
+.right-panel .metric,.right-panel .metric.secondary{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1)}
+.right-panel .metric .value{color:#fff}
+.right-panel .table-wrap{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}.right-panel #result-rows td[style]{color:#ded3f4!important}
+.right-panel th{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.12)}
+.right-panel td{color:#f5f0ff;border-color:rgba(255,255,255,.12)}
+.right-panel .highlight-row{background:rgba(179,147,255,.2);color:#fff}
+.right-panel .connector,.right-panel .target-group{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.right-panel .connector strong{background:#aa8bea;color:#301a5e}
+.right-panel .target-row{border-color:rgba(255,255,255,.14)}
+.right-panel .target-row em,.right-panel .target-row .iso{color:#ded3f4}
+.right-panel .isolated-pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+.right-panel #curve{background:#f8f6fc;border-color:#e8e2f2}
+.right-panel .download{background:#ef5c83;color:#fff}
+.right-panel .download:hover{background:#df486f}
+.right-panel .warning{background:#fff4d4;border-color:#f1dc84;color:#6f5920}
+.map-toolbar select,.form-grid input{background:#fff}
+#network{background:#fff}
+.node-info{background:#f4f1fb;border:0}
+.status,.status.success,.status.error{border:0;border-left:4px solid #9770ee;background:#f3edff}
+.status.success{border-color:#23845b;background:#eaf8f0}.status.error{border-color:#bd5260;background:#fff0f1}
+.stat,.metric,.connector,.target-group,.isolated-pill{backdrop-filter:none;-webkit-backdrop-filter:none}
+.footnote{color:#5d5277}.footnote strong{color:#35245b}
+.preview-panel,.advanced-settings,.history-details{margin-top:10px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.06)}
+.preview-panel summary,.advanced-settings summary,.history-details summary{padding:9px 10px;cursor:pointer;font-size:12px;font-weight:bold}
+.preview-content{padding:0 9px 9px}.preview-table-wrap{max-height:230px;overflow:auto;border-radius:7px;background:#fff;color:#35245b}
+.preview-table-wrap table{min-width:100%;font-size:11px}.preview-table-wrap th,.preview-table-wrap td{padding:5px 6px;text-align:left;border-bottom:1px solid #eee9f5}.preview-table-wrap th{position:sticky;top:0;background:#f3eefb;color:#4f3687}
+.preview-caption{margin:0 0 6px;color:#e7dcff;font-size:11px}
+.advanced-settings{background:rgba(255,255,255,.08)}.advanced-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px}.advanced-grid label{font-size:12px;font-weight:bold;color:#f5f0ff}.advanced-grid input{width:100%;margin-top:4px;padding:7px;border:1px solid #e6def4;border-radius:7px;color:#35245b}
+.map-actions{display:flex;align-items:center;gap:5px}.map-actions button{padding:5px 9px;font-size:12px;background:#efe9fa;color:#51378d;box-shadow:none}.map-actions button:hover{background:#e2d7f7}
+#network{touch-action:none;cursor:grab}#network.is-dragging{cursor:grabbing}
+.rt-legend{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid rgba(35,25,55,.35)}.dot.isolated{border-radius:2px;background:#d1c9df}
+.history-details{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}.history-list{padding:0 10px 10px 27px;margin:0;font-size:12px;color:#f3edff}.history-list li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.print-report{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff!important;color:#221c2e!important;font:10pt Arial,sans-serif}
+  .topbar,main,.footnote{display:none!important}
+  .app-nav{display:none!important}
+  .print-report{display:block!important}
+  .print-page{min-height:265mm;break-after:page;page-break-after:always;padding:2mm}
+  .print-page:last-child{break-after:auto;page-break-after:auto}
+  .print-page h1{font-size:20pt;margin:0 0 4mm;color:#382065}.print-page h2{font-size:13pt;color:#51378d;margin:4mm 0 2mm}
+  .print-muted{color:#665b76;font-size:9pt}.print-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:5mm 0}
+  .print-metric,.print-card{border:1px solid #dcd5e8;border-radius:4mm;padding:3mm}
+  .print-metric strong{display:block;font-size:16pt;color:#51378d}.print-report table{width:100%;border-collapse:collapse;font-size:8.5pt}
+  .print-report th,.print-report td{border:1px solid #dcd5e8;padding:2mm;text-align:left;color:#241a37}
+  .print-cards{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.print-card h3{margin:0 0 2mm;color:#51378d;font-size:10pt}
+  .print-card p{margin:0 0 1mm;font-size:8.5pt}.print-targets{line-height:1.45}
+}
+@media(max-width:760px){.topmeta{display:flex}.topmeta span{display:none}.topbar{gap:8px}.brand p{display:none}main>.panel:first-child{position:static;max-height:none;overflow:visible}.advanced-grid{grid-template-columns:1fr 1fr}.map-toolbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<section class="demo-login" id="login-screen">
+  <div class="login-card">
+    <img src="assets/simpul-siaga-logo.svg" alt="" class="login-logo">
+    <span class="eyebrow">PROTOTIPE INTERAKTIF</span>
+    <h1>Selamat datang di Simpul Siaga</h1>
+    <p>Ruang kerja pemilihan pemuda penghubung dan simulasi penyebaran informasi banjir.</p>
+    <div class="login-demo-note"><strong>Mode demo</strong><span>Masuk tanpa membuat akun atau mengisi kata sandi. Data dan peran di halaman berikut hanya contoh lokal.</span></div>
+    <button id="demo-login-btn" type="button" class="login-button">Masuk sebagai pengguna demo</button>
+    <p class="login-footnote">Tidak ada autentikasi sungguhan. Jangan masukkan data pribadi atau rahasia.</p>
+  </div>
+</section>
+<div id="app-shell" hidden>
+<header class="topbar">
+  <div class="brand"><img class="brand-logo" src="assets/simpul-siaga-logo.svg" alt="Logo Simpul Siaga"><div><h1>SIMPUL SIAGA</h1><p>Alat bantu pemilihan pemuda penghubung peringatan banjir</p></div></div>
+  <div class="topmeta"><strong>MODE DEMO · TANPA SERVER</strong><span>Pengguna demo · Admin Desa</span><button type="button" class="demo-logout">Keluar</button></div>
+</header>
+<nav class="app-nav" aria-label="Navigasi utama">
+  <a href="dashboard.html" data-nav="dashboard.html"><span>⌂</span>Dashboard</a>
+  <a href="projects.html" data-nav="projects.html"><span>▦</span>Proyek</a>
+  <a href="datasets.html" data-nav="datasets.html"><span>▤</span>Data &amp; versi</a>
+  <a href="index.html" data-nav="index.html"><span>⌘</span>Analisis</a>
+  <a href="reports.html" data-nav="reports.html"><span>▧</span>Laporan</a>
+  <a href="users.html" data-nav="users.html"><span>♙</span>Pengguna &amp; peran</a>
+</nav>
+<main>
+  <section class="panel">
+    <div class="panel-head"><h2>Data & Pengaturan</h2><span class="step">01</span></div>
+    <div class="panel-body">
+      <div class="upload-box"><strong>1. Data rumah</strong><span class="small" id="house-file-label">Belum ada berkas</span><input id="house-file" type="file" accept=".csv,text/csv" aria-label="Unggah rumah CSV"></div>
+      <div class="upload-box"><strong>2. Hubungan antarwarga</strong><span class="small" id="edge-file-label">Belum ada berkas</span><input id="edge-file" type="file" accept=".csv,text/csv" aria-label="Unggah hubungan CSV"></div>
+      <div class="button-row"><button id="reset-btn" class="button-secondary">Kosongkan data</button></div>
+      <details class="preview-panel"><summary>Pratinjau CSV (20 baris pertama)</summary><div class="preview-content" id="csv-preview"><p class="preview-caption">Unggah berkas untuk melihat pratinjau.</p></div></details>
+      <div class="stats">
+        <div class="stat"><strong id="stat-houses">—</strong><span>Rumah</span></div>
+        <div class="stat"><strong id="stat-edges">—</strong><span>Hubungan</span></div>
+        <div class="stat"><strong id="stat-rt">—</strong><span>RT</span></div>
+        <div class="stat"><strong id="stat-degree">—</strong><span>Rata-rata tetangga</span></div>
+        <div class="stat"><strong id="stat-isolated">—</strong><span>Rumah terisolasi</span></div>
+      </div>
+      <div class="section-title">Pengaturan analisis</div>
+      <div class="form-grid">
+        <label>Jumlah penghubung (k)<input id="k-input" type="number" min="1" max="30" value="8"></label>
+        <label>Benih acak<input id="seed-input" type="number" min="1" value="42"></label>
+      </div>
+      <details class="advanced-settings"><summary>Parameter lanjutan</summary><div class="advanced-grid">
+        <label>Peluang meneruskan<input id="probability-input" type="number" min="0" max="1" step="0.01" value="0.15"></label>
+        <label>Ulangan simulasi<input id="trials-input" type="number" min="10" max="500" step="10" value="200"></label>
+        <label>Peluang pintu dijawab<input id="door-probability-input" type="number" min="0" max="1" step="0.01" value="0.90"></label>
+      </div></details>
+      <div style="margin-top:12px">
+        <div class="fixed-param"><span>Peluang meneruskan</span><strong id="probability-display">0,15</strong></div>
+        <div class="fixed-param"><span>Ulangan simulasi</span><strong id="trials-display">200 kali</strong></div>
+        <div class="fixed-param"><span>Lama simulasi</span><strong>60 menit</strong></div>
+        <div class="fixed-param"><span>Langkah waktu</span><strong>10 menit</strong></div>
+        <div class="fixed-param"><span>Ketuk pintu</span><strong>3 rumah / 10 menit</strong></div>
+        <div class="fixed-param"><span>Peluang pintu dijawab</span><strong id="door-probability-display">90%</strong></div>
+        <div class="small" style="margin-top:6px">Asumsi daftar: 2 rumah terdekat + 1 rumah terisolasi per interval 10 menit.</div>
+      </div>
+      <button id="run-btn" class="run" disabled>JALANKAN ANALISIS</button>
+      <div id="status" class="status">Unggah kedua berkas CSV untuk memulai analisis.</div>
+      <ul id="errors" class="error-list" hidden></ul>
+    </div>
+  </section>
+
+  <section class="panel center-panel">
+    <div class="panel-head"><h2>Peta Jaringan Rumah</h2><span class="step">02</span></div>
+    <div class="panel-body">
+      <div class="map-toolbar">
+        <label for="rt-filter">Tampilkan wilayah</label>
+        <select id="rt-filter"><option value="all">Semua RT</option></select>
+        <div class="legend"><span><i class="dot normal"></i>Rumah</span><span><i class="dot selected"></i>Penghubung</span><span><i class="dot isolated"></i>Terisolasi</span></div>
+        <div class="map-actions" aria-label="Kontrol peta"><button id="zoom-in" type="button" aria-label="Perbesar peta">+</button><button id="zoom-out" type="button" aria-label="Perkecil peta">−</button><button id="zoom-reset" type="button">Atur ulang</button></div>
+      </div>
+      <svg id="network" viewBox="0 0 760 560" role="img" aria-label="Peta jaringan hubungan antar rumah"></svg>
+      <div id="node-info" class="node-info">Pilih salah satu titik pada peta untuk melihat informasi rumah.</div>
+      <div class="map-note">Setiap titik mewakili satu rumah. Garis menunjukkan hubungan antarwarga. Peta ini merupakan visualisasi jaringan, bukan peta geografis.</div>
+    </div>
+  </section>
+
+  <section class="panel right-panel">
+    <div class="panel-head"><h2>Hasil Analisis</h2><span class="step">03</span></div>
+    <div class="panel-body">
+      <div class="metric-grid">
+        <div class="metric"><span class="value" id="metric-30">—</span><span class="caption">Jangkauan dalam 30 menit</span></div>
+        <div class="metric secondary"><span class="value" id="metric-60">—</span><span class="caption">Jangkauan dalam 60 menit</span></div>
+        <div class="metric secondary"><span class="value" id="metric-iso">—</span><span class="caption">Rumah terisolasi terjangkau</span></div>
+        <div class="metric secondary"><span class="value" id="metric-count">—</span><span class="caption">Penghubung terpilih</span></div>
+      </div>
+      <div class="section-title">Perbandingan empat metode</div>
+      <div class="table-wrap"><table><thead><tr><th>Metode</th><th>60 menit</th><th>30 menit</th><th>Terisolasi</th></tr></thead><tbody id="result-rows"><tr><td colspan="4" style="text-align:center;color:#777">Hasil akan tampil setelah analisis dijalankan.</td></tr></tbody></table></div>
+      <div class="small" id="ci-note" style="margin-top:5px">Selang kepercayaan 95% untuk jangkauan 60 menit ditampilkan pada setiap metode.</div>
+      <div class="section-title">Perkembangan jangkauan CELF</div>
+      <svg id="curve" viewBox="0 0 340 130" role="img" aria-label="Grafik jangkauan rumah dari menit 0 sampai 60"></svg>
+      <div class="axis-labels"><span>0 menit</span><span>30 menit</span><span>60 menit</span></div>
+      <div class="section-title">Pemuda penghubung terpilih</div>
+      <div id="connector-list" class="connector-list"><div class="small">Belum ada hasil.</div></div>
+      <div class="section-title">Daftar rumah yang disisir</div>
+      <div id="target-groups" class="target-groups"><div class="small">Daftar akan tampil setelah analisis.</div></div>
+      <div class="section-title">Rumah terisolasi</div>
+      <div id="isolated-list" class="isolated-list"><span class="small">Belum ada data.</span></div>
+      <button id="download-btn" class="download" disabled>UNDUH HASIL CSV</button>
+      <button id="print-btn" class="download print-button" disabled>CETAK LAPORAN & KARTU SIAGA</button>
+      <details class="history-details"><summary>Riwayat analisis lokal</summary><ol id="history-list" class="history-list"><li>Belum ada eksekusi tersimpan di peramban ini.</li></ol></details>
+    </div>
+  </section>
+</main>
+<div class="footnote"><strong>Catatan penggunaan:</strong> data yang diunggah diproses di peramban ini. Sistem membantu menyusun rekomendasi, bukan mengirim peringatan otomatis atau menggantikan keputusan perangkat desa. Hasil belum diuji menggunakan data lapangan.</div>
+<section id="print-report" class="print-report" aria-label="Laporan dan kartu siaga"></section>
+</div>
+<script>
+let currentRumahCsv = "";
+let currentHubCsv = "";
+let graphData = null;
+let lastRun = null;
+let lastTargets = null;
+
+function mulberry32(a) {
+  let t = a >>> 0;
+  return function () {
+    t += 0x6D2B79F5;
+    let x = t;
+    x = Math.imul(x ^ (x >>> 15), x | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function popcount32(v) {
+  v >>>= 0;
+  v = v - ((v >>> 1) & 0x55555555);
+  v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
+  return Math.imul((v + (v >>> 4)) & 0x0F0F0F0F, 0x01010101) >>> 24;
+}
+function buildGraph(nodes, edges) {
+  const idToIndex = new Map(nodes.map((node, i) => [node.id, i]));
+  const adjacency = Array.from({ length: nodes.length }, () => []);
+  for (const [a, b] of edges) {
+    const i = idToIndex.get(a), j = idToIndex.get(b);
+    if (i === undefined || j === undefined || i === j) continue;
+    adjacency[i].push(j); adjacency[j].push(i);
+  }
+  return { nodes, edges, idToIndex, adjacency, degrees: adjacency.map(a => a.length) };
+}
+function buildTargets(graph) {
+  const { nodes, adjacency, degrees } = graph;
+  const allTargets = [];
+  for (let source = 0; source < nodes.length; source++) {
+    const dist = new Int16Array(nodes.length); dist.fill(32767); dist[source] = 0;
+    const q = [source];
+    for (let qi = 0; qi < q.length; qi++) {
+      const v = q[qi];
+      for (const w of adjacency[v]) if (dist[w] === 32767) { dist[w] = dist[v] + 1; q.push(w); }
+    }
+    const sortByDistance = (a,b) => dist[a]-dist[b] || degrees[a]-degrees[b] || nodes[a].id.localeCompare(nodes[b].id);
+    const iso = nodes.map((_,i)=>i).filter(i=>i!==source && nodes[i].isolated).sort(sortByDistance);
+    const non = nodes.map((_,i)=>i).filter(i=>i!==source && !nodes[i].isolated).sort(sortByDistance);
+    const general = non.slice(0,6);
+    const priority = iso.slice(0,3);
+    // If fewer than three isolated houses exist, fill the priority slots with other nearby houses.
+    for (const candidate of non.slice(6)) if (priority.length < 3) priority.push(candidate);
+    // If fewer than six general houses exist, fill the remaining slots from isolated/other candidates.
+    for (const candidate of iso.slice(3).concat(non.slice(9))) if (general.length < 6 && !general.includes(candidate) && !priority.includes(candidate)) general.push(candidate);
+    const arranged = [general[0],general[1],priority[0],general[2],general[3],priority[1],general[4],general[5],priority[2]].filter(v=>v!==undefined);
+    allTargets.push(arranged);
+  }
+  return allTargets;
+}
+function writeMask(masks, base, activeList) {
+  for (const node of activeList) masks[base + (node >>> 5)] |= (1 << (node & 31));
+}
+function buildInfluenceMasks(graph, targetLists, seed, trials = 200, probability = 0.15, doorProbability = 0.90) {
+  const n = graph.nodes.length, words = Math.ceil(n / 32), steps = 6;
+  const masks = new Uint32Array(trials * n * (steps + 1) * words);
+  const rng = mulberry32(seed >>> 0);
+  const edges = graph.edges.map(([a, b]) => [graph.idToIndex.get(a), graph.idToIndex.get(b)]);
+  for (let trial = 0; trial < trials; trial++) {
+    const liveAdj = Array.from({ length: steps }, () => Array.from({ length: n }, () => []));
+    for (let step = 0; step < steps; step++) {
+      const byNode = liveAdj[step];
+      for (const [u, v] of edges) {
+        if (rng() < probability) byNode[u].push(v);
+        if (rng() < probability) byNode[v].push(u);
+      }
+    }
+    const doorByStep = Array.from({ length: 3 }, () => Array.from({ length: n }, () => []));
+    for (let source = 0; source < n; source++) {
+      for (let slot = 0; slot < targetLists[source].length; slot++) {
+        if (rng() < doorProbability) doorByStep[Math.floor(slot / 3)][source].push(targetLists[source][slot]);
+      }
+    }
+    for (let source = 0; source < n; source++) {
+      const active = new Uint8Array(n);
+      active[source] = 1;
+      let activeList = [source];
+      let base = ((trial * n + source) * (steps + 1)) * words;
+      writeMask(masks, base, activeList);
+      for (let step = 0; step < steps; step++) {
+        const pending = new Uint8Array(n);
+        const nextList = [];
+        const byNode = liveAdj[step];
+        for (const v of activeList) {
+          for (const w of byNode[v]) {
+            if (!active[w] && !pending[w]) { pending[w] = 1; nextList.push(w); }
+          }
+        }
+        if (step < 3) {
+          for (const w of doorByStep[step][source]) {
+            if (!active[w] && !pending[w]) { pending[w] = 1; nextList.push(w); }
+          }
+        }
+        for (const w of nextList) active[w] = 1;
+        activeList = activeList.concat(nextList);
+        base = ((trial * n + source) * (steps + 1) + step + 1) * words;
+        writeMask(masks, base, activeList);
+      }
+    }
+  }
+  return { masks, trials, n, words, steps };
+}
+function heapBetter(a, b) { return a.gain > b.gain || (a.gain === b.gain && a.source < b.source); }
+function heapPush(heap, item) {
+  heap.push(item); let i = heap.length - 1;
+  while (i > 0) { const p = (i - 1) >> 1; if (heapBetter(heap[p], item)) break; heap[i] = heap[p]; i = p; }
+  heap[i] = item;
+}
+function heapPop(heap) {
+  const top = heap[0], last = heap.pop();
+  if (heap.length) {
+    let i = 0;
+    while (true) {
+      let l = i * 2 + 1, r = l + 1;
+      if (l >= heap.length) break;
+      let best = r < heap.length && heapBetter(heap[r], heap[l]) ? r : l;
+      if (heapBetter(last, heap[best])) break;
+      heap[i] = heap[best]; i = best;
+    }
+    heap[i] = last;
+  }
+  return top;
+}
+function celfSelection(engine, maxK = 30) {
+  const { masks, trials, n, words, steps } = engine;
+  const covered = new Uint32Array(trials * words);
+  function marginal(source) {
+    let total = 0;
+    for (let t = 0; t < trials; t++) {
+      const mBase = ((t * n + source) * (steps + 1) + steps) * words;
+      const cBase = t * words;
+      for (let w = 0; w < words; w++) total += popcount32(masks[mBase + w] & ~covered[cBase + w]);
+    }
+    return total / trials;
+  }
+  const heap = [];
+  for (let source = 0; source < n; source++) heapPush(heap, { source, gain: marginal(source), updated: 0 });
+  const selected = [], chosen = new Uint8Array(n);
+  while (selected.length < Math.min(maxK, n) && heap.length) {
+    const item = heapPop(heap);
+    if (item.updated === selected.length) {
+      const source = item.source;
+      selected.push(source); chosen[source] = 1;
+      for (let t = 0; t < trials; t++) {
+        const mBase = ((t * n + source) * (steps + 1) + steps) * words;
+        const cBase = t * words;
+        for (let w = 0; w < words; w++) covered[cBase + w] |= masks[mBase + w];
+      }
+    } else {
+      item.gain = marginal(item.source); item.updated = selected.length; heapPush(heap, item);
+    }
+  }
+  return selected;
+}
+function shuffle(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+function comparatorSelections(graph, k, seed) {
+  const { nodes, degrees } = graph;
+  const byRT = new Map();
+  nodes.forEach((node, i) => { if (!byRT.has(node.rt)) byRT.set(node.rt, []); byRT.get(node.rt).push(i); });
+  const quotas = [...byRT.entries()].map(([rt, members]) => ({ rt, members, quota: k * members.length / nodes.length, count: Math.floor(k * members.length / nodes.length) }));
+  let remaining = k - quotas.reduce((s, q) => s + q.count, 0);
+  quotas.sort((a, b) => (b.quota - b.count) - (a.quota - a.count) || a.rt.localeCompare(b.rt));
+  for (let i = 0; i < remaining; i++) quotas[i].count++;
+  const rtRng = mulberry32((seed + 101) >>> 0), nomination = [];
+  for (const q of quotas) nomination.push(...shuffle(q.members.slice(), rtRng).slice(0, q.count));
+  const degree = nodes.map((_, i) => i).sort((a, b) => degrees[b] - degrees[a] || nodes[a].id.localeCompare(nodes[b].id)).slice(0, k);
+  const random = shuffle(nodes.map((_, i) => i), mulberry32((seed + 202) >>> 0)).slice(0, k);
+  return { 'CELF': null, 'Nominasi RT': nomination, 'Derajat tertinggi': degree, 'Acak': random };
+}
+function simulateMethod(engine, graph, selected) {
+  const { masks, trials, n, words, steps } = engine;
+  const isolatedIndices = graph.nodes.map((node, i) => node.isolated ? i : -1).filter(i => i >= 0);
+  const curves = Array(steps + 1).fill(0);
+  const values30 = [], values60 = [], isolated60 = [];
+  for (let t = 0; t < trials; t++) {
+    const perTime = [];
+    for (let step = 0; step <= steps; step++) {
+      const cov = new Uint32Array(words);
+      for (const source of selected) {
+        const base = ((t * n + source) * (steps + 1) + step) * words;
+        for (let w = 0; w < words; w++) cov[w] |= masks[base + w];
+      }
+      let count = 0;
+      for (let w = 0; w < words; w++) count += popcount32(cov[w]);
+      const pct = count / n * 100;
+      curves[step] += pct;
+      perTime.push(pct);
+      if (step === steps) {
+        let isoCount = 0;
+        for (const i of isolatedIndices) if (cov[i >>> 5] & (1 << (i & 31))) isoCount++;
+        isolated60.push(isolatedIndices.length ? isoCount / isolatedIndices.length * 100 : 0);
+      }
+    }
+    values30.push(perTime[3]); values60.push(perTime[6]);
+  }
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, a.length - 1)); };
+  const m60 = mean(values60), margin = 1.96 * sd(values60) / Math.sqrt(trials);
+  return { coverage30: mean(values30), coverage60: m60, isolated60: mean(isolated60), ciLow: Math.max(0, m60 - margin), ciHigh: Math.min(100, m60 + margin), curve: curves.map(v => v / trials) };
+}
+
+
+function parseCSV(text) {
+  const rows = []; let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field.replace(/\r$/, '')); rows.push(row); }
+  return rows;
+}
+function objectsFromCSV(text) {
+  const rows = parseCSV(text.trim());
+  if (!rows.length) return { headers: [], objects: [] };
+  const headers = rows[0].map(x => x.trim());
+  const objects = rows.slice(1).filter(r => r.some(x => String(x || '').trim() !== '')).map(r => Object.fromEntries(headers.map((h, i) => [h, String(r[i] || '').trim()])));
+  return { headers, objects };
+}
+function renderCSVPreviews(houseText, edgeText) {
+  const container = document.getElementById('csv-preview');
+  container.innerHTML = '';
+  for (const [label, text] of [['rumah.csv', houseText], ['hubungan.csv', edgeText]]) {
+    const parsed = objectsFromCSV(text);
+    const caption = document.createElement('p');
+    caption.className = 'preview-caption';
+    caption.textContent = `${label} · ${parsed.objects.length} baris · menampilkan ${Math.min(20, parsed.objects.length)}`;
+    container.appendChild(caption);
+    if (!parsed.headers.length) {
+      const empty = document.createElement('p');
+      empty.className = 'preview-caption';
+      empty.textContent = 'Belum ada data untuk ditampilkan.';
+      container.appendChild(empty);
+      continue;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'preview-table-wrap';
+    const table = document.createElement('table');
+    const head = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    parsed.headers.forEach(header => {
+      const th = document.createElement('th');
+      th.textContent = header;
+      headerRow.appendChild(th);
+    });
+    head.appendChild(headerRow);
+    const body = document.createElement('tbody');
+    parsed.objects.slice(0, 20).forEach(record => {
+      const row = document.createElement('tr');
+      parsed.headers.forEach(header => {
+        const cell = document.createElement('td');
+        cell.textContent = record[header] || '';
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+    table.append(head, body);
+    wrap.appendChild(table);
+    container.appendChild(wrap);
+  }
+}
+function setStatus(message, type='') {
+  const el = document.getElementById('status'); el.textContent = message; el.className = 'status' + (type ? ' ' + type : '');
+}
+function clearLoadedData() {
+  graphData=null;lastRun=null;lastTargets=null;
+  document.getElementById('run-btn').disabled=true;
+  document.getElementById('download-btn').disabled=true;document.getElementById('print-btn').disabled=true;
+  ['stat-houses','stat-edges','stat-rt','stat-isolated'].forEach(id=>document.getElementById(id).textContent='—');
+  document.getElementById('stat-degree').textContent='—';
+  document.getElementById('network').innerHTML='';
+  document.getElementById('curve').innerHTML='';
+  document.getElementById('rt-filter').innerHTML='<option value="all">Semua RT</option>';
+  document.querySelector('.legend').innerHTML='<span><i class="dot selected"></i>Penghubung</span><span><i class="dot isolated"></i>Terisolasi</span>';
+  document.getElementById('node-info').textContent='Unggah kedua berkas CSV untuk menampilkan peta.';
+  document.getElementById('isolated-list').textContent='Belum ada data.';
+  document.getElementById('result-rows').innerHTML='<tr><td colspan="4" style="text-align:center;color:#777">Unggah data CSV untuk memulai.</td></tr>';
+  document.getElementById('connector-list').innerHTML='<div class="small">Belum ada hasil.</div>';
+  document.getElementById('target-groups').innerHTML='<div class="small">Daftar akan tampil setelah analisis.</div>';
+  ['metric-30','metric-60','metric-iso','metric-count'].forEach(id=>document.getElementById(id).textContent='—');
+  document.getElementById('ci-note').textContent='Selang kepercayaan 95% untuk jangkauan 60 menit ditampilkan pada setiap metode.';
+  document.getElementById('print-report').innerHTML='';
+}
+function loadData(houseText, edgeText) {
+  const errors = [];
+  renderCSVPreviews(houseText, edgeText);
+  if (!houseText.trim() || !edgeText.trim()) {
+    clearLoadedData();
+    showErrors([]);
+    setStatus('Unggah kedua berkas CSV untuk memulai analisis.');
+    return false;
+  }
+  const houseParsed = objectsFromCSV(houseText), edgeParsed = objectsFromCSV(edgeText);
+  const houseRequired = ['id_rumah','rt','terisolasi'];
+  const edgeRequired = ['rumah_a','rumah_b'];
+  if (!houseRequired.every(h => houseParsed.headers.includes(h))) errors.push('rumah.csv wajib memiliki kolom id_rumah, rt, dan terisolasi.');
+  if (!edgeRequired.every(h => edgeParsed.headers.includes(h))) errors.push('hubungan.csv wajib memiliki kolom rumah_a dan rumah_b.');
+  if (errors.length) { clearLoadedData(); showErrors(errors); setStatus('Struktur CSV belum sesuai. Periksa nama kolom.', 'error'); return false; }
+  const nodes = [], ids = new Set();
+  houseParsed.objects.forEach((r, i) => {
+    const id = r.id_rumah;
+    if (!id) { errors.push(`rumah.csv baris ${i+2}: id_rumah kosong.`); return; }
+    if (!r.rt) { errors.push(`rumah.csv baris ${i+2}: rt kosong.`); return; }
+    const isolatedValue=(r.terisolasi||'').toLowerCase();
+    if (!['ya','yes','true','1','tidak','no','false','0'].includes(isolatedValue)) { errors.push(`rumah.csv baris ${i+2}: terisolasi harus ya/tidak, true/false, atau 1/0.`); return; }
+    if (ids.has(id)) { errors.push(`rumah.csv baris ${i+2}: id_rumah ${id} duplikat.`); return; }
+    ids.add(id); nodes.push({ id, rt: r.rt, isolated: ['ya','yes','true','1'].includes(isolatedValue) });
+  });
+  const edges = [], seenEdges = new Set();
+  edgeParsed.objects.forEach((r, i) => {
+    const a = r.rumah_a, b = r.rumah_b;
+    if (!a || !b) { errors.push(`hubungan.csv baris ${i+2}: rumah_a atau rumah_b kosong.`); return; }
+    if (!ids.has(a) || !ids.has(b)) { errors.push(`hubungan.csv baris ${i+2}: rumah ${!ids.has(a) ? a : b} tidak terdaftar.`); return; }
+    if (a === b) { errors.push(`hubungan.csv baris ${i+2}: hubungan ke diri sendiri (${a}).`); return; }
+    const key = [a,b].sort().join('|');
+    if (seenEdges.has(key)) { errors.push(`hubungan.csv baris ${i+2}: hubungan ${a}-${b} duplikat.`); return; }
+    seenEdges.add(key); edges.push([a,b]);
+  });
+  if (!nodes.length) { clearLoadedData(); showErrors(errors.concat(['Tidak ada data rumah yang valid.'])); setStatus('Data tidak dapat diproses.', 'error'); return false; }
+  graphData = buildGraph(nodes, edges);
+  document.getElementById('run-btn').disabled=false;
+  currentRumahCsv = houseText; currentHubCsv = edgeText;
+  document.getElementById('stat-houses').textContent = nodes.length;
+  document.getElementById('stat-edges').textContent = edges.length;
+  document.getElementById('stat-rt').textContent = new Set(nodes.map(n => n.rt)).size;
+  document.getElementById('stat-degree').textContent = (graphData.degrees.reduce((sum, degree) => sum + degree, 0) / nodes.length).toFixed(2).replace('.', ',');
+  document.getElementById('stat-isolated').textContent = nodes.filter(n => n.isolated).length;
+  populateRTFilter(); renderGraph([]); renderIsolatedList(); showErrors(errors);
+  if (errors.length) setStatus(`Data valid dimuat dengan ${errors.length} baris bermasalah yang dilewati. Periksa daftar galat.`, 'error');
+  else setStatus(`Data berhasil dimuat: ${nodes.length} rumah dan ${edges.length} hubungan.`, 'success');
+  lastRun = null; document.getElementById('download-btn').disabled = true; document.getElementById('print-btn').disabled = true;
+  document.getElementById('print-report').innerHTML = '';
+  ['metric-30','metric-60','metric-iso','metric-count'].forEach(id=>document.getElementById(id).textContent='—');
+  document.getElementById('result-rows').innerHTML = '<tr><td colspan="4" style="text-align:center;color:#777">Jalankan analisis untuk melihat hasil.</td></tr>';
+  document.getElementById('connector-list').innerHTML='<div class="small">Belum ada hasil.</div>';
+  document.getElementById('target-groups').innerHTML='<div class="small">Daftar akan tampil setelah analisis.</div>';
+  document.getElementById('ci-note').textContent='Selang kepercayaan 95% untuk jangkauan 60 menit ditampilkan pada setiap metode.';
+  return true;
+}
+function showErrors(errors) {
+  const el = document.getElementById('errors'); el.innerHTML = '';
+  if (!errors.length) { el.hidden = true; return; }
+  el.hidden = false;
+  errors.forEach(msg => { const li = document.createElement('li'); li.textContent = msg; el.appendChild(li); });
+}
+const RT_PALETTE = ['#5667d8','#df6878','#d18b2e','#249b85','#9861c8','#4380ba','#a05b85','#6a9c44'];
+function colorForRT(rt) {
+  const rts = [...new Set(graphData.nodes.map(node => node.rt))].sort();
+  return RT_PALETTE[rts.indexOf(rt) % RT_PALETTE.length];
+}
+function populateRTFilter() {
+  const sel = document.getElementById('rt-filter'); sel.innerHTML = '<option value="all">Semua RT</option>';
+  const rts = [...new Set(graphData.nodes.map(n => n.rt))].sort();
+  rts.forEach(rt => { const o=document.createElement('option'); o.value=rt; o.textContent=rt; sel.appendChild(o); });
+  const legend = document.querySelector('.legend');
+  legend.innerHTML = '<span><i class="dot selected"></i>Penghubung</span><span><i class="dot isolated"></i>Terisolasi</span>';
+  rts.forEach(rt => {
+    const item = document.createElement('span'), swatch = document.createElement('i');
+    swatch.className = 'rt-legend'; swatch.style.backgroundColor = colorForRT(rt);
+    item.append(swatch, document.createTextNode(rt)); legend.appendChild(item);
+  });
+}
+function svgEl(tag, attrs={}) { const el=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v)); return el; }
+function graphPositions() {
+  const n=graphData.nodes.length, groups=new Map();
+  graphData.nodes.forEach((node,i)=>{ if(!groups.has(node.rt))groups.set(node.rt,[]);groups.get(node.rt).push(i); });
+  const rts=[...groups.keys()].sort(), pos=Array(n), cx=380, cy=278;
+  rts.forEach((rt,g)=>{
+    const a=-Math.PI/2+2*Math.PI*g/rts.length;
+    const gx=cx+Math.cos(a)*132, gy=cy+Math.sin(a)*112;
+    groups.get(rt).forEach((idx,j)=>{
+      const theta=j*2.399963+g*.7, radius=17+Math.sqrt(j)*8.1;
+      pos[idx]={x:gx+Math.cos(theta)*radius,y:gy+Math.sin(theta)*radius};
+    });
+  });
+  return pos;
+}
+function renderGraph(selected=[]) {
+  if(!graphData)return;
+  const svg=document.getElementById('network'); svg.innerHTML='';
+  const positions=graphPositions(), selectedSet=new Set(selected), filter=document.getElementById('rt-filter').value;
+  const edgeLayer=svgEl('g'), nodeLayer=svgEl('g');
+  graphData.edges.forEach(([a,b])=>{
+    const i=graphData.idToIndex.get(a),j=graphData.idToIndex.get(b),p=positions[i],q=positions[j];
+    const same=filter==='all'||graphData.nodes[i].rt===filter||graphData.nodes[j].rt===filter;
+    edgeLayer.appendChild(svgEl('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:'#aeb4bb','stroke-width':'1',opacity:same?'0.28':'0.035'}));
+  });
+  graphData.nodes.forEach((node,i)=>{
+    const p=positions[i], isSelected=selectedSet.has(i), inFilter=filter==='all'||node.rt===filter;
+    const radius=isSelected?6.1:node.isolated?5:3.8;
+    const attrs=node.isolated
+      ?{x:p.x-radius,y:p.y-radius,width:radius*2,height:radius*2,rx:1.4}
+      :{cx:p.x,cy:p.y,r:radius};
+    Object.assign(attrs,{fill:isSelected?'#ffe600':colorForRT(node.rt),stroke:isSelected?'#18112a':'#fff','stroke-width':isSelected?'2':'1.4',opacity:inFilter?1:.18,tabindex:'0',role:'button','aria-label':`${node.id}, ${node.rt}${node.isolated?', rumah terisolasi':''}`});
+    const c=svgEl(node.isolated?'rect':'circle',attrs);
+    const title=svgEl('title'); title.textContent=`${node.id} • ${node.rt} • derajat ${graphData.degrees[i]}${node.isolated?' • terisolasi':''}${isSelected?' • penghubung terpilih':''}`; c.appendChild(title);
+    const showNodeInfo=()=>{document.getElementById('node-info').textContent=`${node.id} | ${node.rt} | ${graphData.degrees[i]} tetangga | ${node.isolated?'Rumah terisolasi':'Rumah terhubung'}${isSelected?' | Dipilih sebagai penghubung':''}.`;};
+    c.addEventListener('click',showNodeInfo);
+    c.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showNodeInfo();}});
+    nodeLayer.appendChild(c);
+  });
+  svg.appendChild(edgeLayer); svg.appendChild(nodeLayer);
+  // RT labels at cluster anchors
+  const groups=[...new Set(graphData.nodes.map(n=>n.rt))].sort();
+  groups.forEach((rt,g)=>{const a=-Math.PI/2+2*Math.PI*g/groups.length;const x=380+Math.cos(a)*220,y=278+Math.sin(a)*178;const t=svgEl('text',{x,y,'font-size':'12','font-family':'Segoe UI,Arial,sans-serif','font-weight':'bold','text-anchor':'middle',fill:colorForRT(rt)});t.textContent=rt;svg.appendChild(t);});
+}
+function getGraphViewBox() {
+  const values=document.getElementById('network').getAttribute('viewBox').split(/\s+/).map(Number);
+  return {x:values[0],y:values[1],width:values[2],height:values[3]};
+}
+function setGraphViewBox(viewBox) {
+  document.getElementById('network').setAttribute('viewBox',`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`);
+}
+function zoomGraph(factor, anchorX=.5, anchorY=.5) {
+  const box=getGraphViewBox(), width=Math.max(100,Math.min(1200,box.width*factor)), height=width*box.height/box.width;
+  const x=box.x+(box.width-width)*anchorX, y=box.y+(box.height-height)*anchorY;
+  setGraphViewBox({x,y,width,height});
+}
+function setupGraphControls() {
+  const svg=document.getElementById('network');
+  svg.addEventListener('wheel',event=>{
+    event.preventDefault();
+    const rect=svg.getBoundingClientRect();
+    zoomGraph(event.deltaY<0?.85:1.18,(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);
+  },{passive:false});
+  let drag=null;
+  svg.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    drag={x:event.clientX,y:event.clientY,viewBox:getGraphViewBox()};
+    svg.classList.add('is-dragging');svg.setPointerCapture(event.pointerId);
+  });
+  svg.addEventListener('pointermove',event=>{
+    if(!drag)return;
+    const rect=svg.getBoundingClientRect();
+    setGraphViewBox({...drag.viewBox,x:drag.viewBox.x-(event.clientX-drag.x)*drag.viewBox.width/rect.width,y:drag.viewBox.y-(event.clientY-drag.y)*drag.viewBox.height/rect.height});
+  });
+  const endDrag=()=>{drag=null;svg.classList.remove('is-dragging');};
+  svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+  document.getElementById('zoom-in').addEventListener('click',()=>zoomGraph(.8));
+  document.getElementById('zoom-out').addEventListener('click',()=>zoomGraph(1.25));
+  document.getElementById('zoom-reset').addEventListener('click',()=>setGraphViewBox({x:0,y:0,width:760,height:560}));
+}
+function renderIsolatedList() {
+  const el=document.getElementById('isolated-list'); el.innerHTML='';
+  const isolated=graphData.nodes.filter(n=>n.isolated);
+  if(!isolated.length){el.textContent='Tidak ada rumah yang ditandai terisolasi.';return;}
+  isolated.forEach(n=>{const span=document.createElement('span');span.className='isolated-pill';span.textContent=`${n.id} · ${n.rt}`;el.appendChild(span);});
+}
+function renderCurve(curve) {
+  const svg=document.getElementById('curve');svg.innerHTML='';
+  const W=340,H=130,L=28,R=10,T=10,B=22,plotW=W-L-R,plotH=H-T-B;
+  [0,50,100].forEach(v=>{const y=T+plotH-(v/100)*plotH;svg.appendChild(svgEl('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#ddd','stroke-width':'1'}));const tx=svgEl('text',{x:4,y:y+4,'font-size':'10','font-family':'Times New Roman',fill:'#666'});tx.textContent=v+'%';svg.appendChild(tx);});
+  const pts=curve.map((v,i)=>`${L+i*plotW/6},${T+plotH-(v/100)*plotH}`).join(' ');
+  svg.appendChild(svgEl('polyline',{points:pts,fill:'none',stroke:'#111','stroke-width':'2.5'}));
+  curve.forEach((v,i)=>{const x=L+i*plotW/6,y=T+plotH-(v/100)*plotH;svg.appendChild(svgEl('circle',{cx:x,cy:y,r:3.2,fill:'#ffff00',stroke:'#111','stroke-width':'1'}));});
+}
+function pct(v){return `${v.toFixed(1).replace('.',',')}%`;}
+function renderResults(results, selections, targets, selectedCELF, options) {
+  const {seed,k,trials,probability,doorProbability}=options;
+  const celf=results['CELF'];
+  document.getElementById('metric-30').textContent=pct(celf.coverage30);
+  document.getElementById('metric-60').textContent=pct(celf.coverage60);
+  document.getElementById('metric-iso').textContent=pct(celf.isolated60);
+  document.getElementById('metric-count').textContent=selectedCELF.length;
+  document.getElementById('ci-note').textContent=`Selang kepercayaan 95% jangkauan 60 menit CELF: ${pct(celf.ciLow)}–${pct(celf.ciHigh)}. Benih acak: ${seed}.`;
+  const order=['CELF','Nominasi RT','Derajat tertinggi','Acak'];
+  document.getElementById('result-rows').innerHTML=order.map(name=>{
+    const r=results[name];return `<tr class="${name==='CELF'?'highlight-row':''}"><td>${name}</td><td>${pct(r.coverage60)}<div style="font-size:10px;font-weight:normal;color:#666">${pct(r.ciLow)}–${pct(r.ciHigh)}</div></td><td>${pct(r.coverage30)}</td><td>${pct(r.isolated60)}</td></tr>`;
+  }).join('');
+  renderCurve(celf.curve);
+  const conn=document.getElementById('connector-list');conn.innerHTML='';
+  selectedCELF.forEach((i,rank)=>{const node=graphData.nodes[i];const row=document.createElement('div');row.className='connector';row.innerHTML=`<span><strong>${rank+1}</strong> ${node.id} · ${node.rt}</span><span>${graphData.degrees[i]} tetangga</span>`;conn.appendChild(row);});
+  const targetEl=document.getElementById('target-groups');targetEl.innerHTML='';
+  const usage=new Map();selectedCELF.forEach(i=>targets[i].forEach(j=>usage.set(j,(usage.get(j)||0)+1)));
+  selectedCELF.forEach((source,rank)=>{
+    const node=graphData.nodes[source],wrap=document.createElement('div');wrap.className='target-group';
+    const head=document.createElement('div');head.className='target-group-head';head.textContent=`${rank+1}. ${node.id} · ${node.rt}`;wrap.appendChild(head);
+    targets[source].forEach((target,slot)=>{const n=graphData.nodes[target],row=document.createElement('div');row.className='target-row';const timing=['10 menit','20 menit','30 menit'][Math.floor(slot/3)];row.innerHTML=`<span>${n.id} ${n.isolated?'<b class="iso">· terisolasi</b>':''}</span><em>${timing}${usage.get(target)>1?' · daftar bersama':''}</em>`;wrap.appendChild(row);});
+    targetEl.appendChild(wrap);
+  });
+  renderGraph(selectedCELF);
+  document.getElementById('download-btn').disabled=false;
+  document.getElementById('print-btn').disabled=false;
+}
+function reportText(parent,tag,text,className='') {
+  const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;parent.appendChild(el);return el;
+}
+function renderPrintReport(results, selectedCELF, targets, options) {
+  const report=document.getElementById('print-report');
+  report.innerHTML='';
+  const summary=document.createElement('section');summary.className='print-page';
+  reportText(summary,'h1','Simpul Siaga — Ringkasan Analisis');
+  reportText(summary,'p',`Data simulasi · ${graphData.nodes.length} rumah · ${graphData.edges.length} hubungan · k=${options.k} · benih ${options.seed}`,'print-muted');
+  const metrics=document.createElement('div');metrics.className='print-metrics';
+  const celf=results.CELF;
+  for(const [label,value] of [['Jangkauan 30 menit',pct(celf.coverage30)],['Jangkauan 60 menit',pct(celf.coverage60)],['Rumah terisolasi terjangkau',pct(celf.isolated60)],['Penghubung dipilih',String(selectedCELF.length)]]){
+    const metric=document.createElement('div');metric.className='print-metric';reportText(metric,'span',label,'print-muted');reportText(metric,'strong',value);metrics.appendChild(metric);
+  }
+  summary.appendChild(metrics);
+  reportText(summary,'h2','Perbandingan empat metode');
+  summary.appendChild(document.querySelector('.right-panel .table-wrap table').cloneNode(true));
+  summary.appendChild(document.getElementById('curve').cloneNode(true));
+  reportText(summary,'p',`Parameter: peluang meneruskan ${options.probability}; ${options.trials} ulangan; peluang pintu dijawab ${options.doorProbability}. Hasil berasal dari data simulasi, bukan data lapangan.`,'print-muted');
+  report.appendChild(summary);
+  const cards=document.createElement('section');cards.className='print-page';
+  reportText(cards,'h1','Kartu Siaga — Daftar Penghubung');
+  reportText(cards,'p','Periksa kembali penugasan dan daftar rumah bersama RT setempat sebelum digunakan.','print-muted');
+  const grid=document.createElement('div');grid.className='print-cards';
+  selectedCELF.forEach((source,rank)=>{
+    const node=graphData.nodes[source],card=document.createElement('article');card.className='print-card';
+    reportText(card,'h3',`${rank+1}. ${node.id} · ${node.rt}`);
+    reportText(card,'p',`${graphData.degrees[source]} tetangga pada jaringan`);
+    reportText(card,'p',`Rumah yang disisir: ${targets[source].map(index=>graphData.nodes[index].id).join(', ')}`,'print-targets');
+    grid.appendChild(card);
+  });
+  cards.appendChild(grid);
+  reportText(cards,'p','Simpul Siaga adalah alat bantu keputusan. Penetapan penghubung tetap dilakukan oleh perangkat desa dan warga.','print-muted');
+  report.appendChild(cards);
+}
+const HISTORY_STORAGE_KEY='simpul-siaga-history-v1';
+function readLocalHistory() {
+  const raw=localStorage.getItem(HISTORY_STORAGE_KEY);
+  if(raw===null)return [];
+  const parsed=JSON.parse(raw);
+  if(!Array.isArray(parsed))throw new Error('Format riwayat lokal tidak valid.');
+  return parsed;
+}
+function renderLocalHistory() {
+  const list=document.getElementById('history-list');
+  try{
+    const entries=readLocalHistory();list.innerHTML='';
+    if(!entries.length){reportText(list,'li','Belum ada eksekusi tersimpan di peramban ini.');return;}
+    entries.forEach(entry=>{
+      const date=new Date(entry.createdAt);
+      if(!Number.isFinite(date.getTime()))throw new Error('Tanggal pada riwayat lokal tidak valid.');
+      reportText(list,'li',`${date.toLocaleString('id-ID')} · k=${entry.k} · ${entry.trials} ulangan · CELF 60 menit ${pct(entry.coverage60)}`);
+    });
+  }catch(err){
+    console.error(err);list.innerHTML='';reportText(list,'li','Riwayat lokal gagal dibaca: '+err.message);setStatus('Riwayat analisis lokal gagal dibaca: '+err.message,'error');
+  }
+}
+function saveLocalHistory(entry) {
+  const history=readLocalHistory();history.unshift(entry);
+  localStorage.setItem(HISTORY_STORAGE_KEY,JSON.stringify(history.slice(0,20)));
+  renderLocalHistory();
+}
+function updateParameterDisplays() {
+  const probability=document.getElementById('probability-input').value;
+  const trials=document.getElementById('trials-input').value;
+  const doorProbability=document.getElementById('door-probability-input').value;
+  document.getElementById('probability-display').textContent=probability===''?'—':Number(probability).toFixed(2).replace('.',',');
+  document.getElementById('trials-display').textContent=trials===''?'—':`${trials} kali`;
+  document.getElementById('door-probability-display').textContent=doorProbability===''?'—':`${(Number(doorProbability)*100).toFixed(0)}%`;
+}
+async function runAnalysis() {
+  if(!graphData){setStatus('Muat data rumah dan hubungan terlebih dahulu.','error');return;}
+  const k=Number(document.getElementById('k-input').value),seed=Number(document.getElementById('seed-input').value);
+  const probability=Number(document.getElementById('probability-input').value),trials=Number(document.getElementById('trials-input').value);
+  const doorProbability=Number(document.getElementById('door-probability-input').value);
+  if(!Number.isInteger(k)||k<1||k>30||k>graphData.nodes.length){setStatus(`Jumlah penghubung harus bilangan bulat antara 1 dan ${Math.min(30,graphData.nodes.length)}.`,'error');return;}
+  if(!Number.isInteger(seed)||seed<1){setStatus('Benih acak harus bilangan bulat minimal 1.','error');return;}
+  if(document.getElementById('probability-input').value===''||!Number.isFinite(probability)||probability<0||probability>1){setStatus('Peluang meneruskan harus berada di antara 0 dan 1.','error');return;}
+  if(!Number.isInteger(trials)||trials<10||trials>500){setStatus('Ulangan simulasi harus bilangan bulat antara 10 dan 500.','error');return;}
+  if(document.getElementById('door-probability-input').value===''||!Number.isFinite(doorProbability)||doorProbability<0||doorProbability>1){setStatus('Peluang pintu dijawab harus berada di antara 0 dan 1.','error');return;}
+  const btn=document.getElementById('run-btn');
+  const controls=[...document.querySelectorAll('#reset-btn,#house-file,#edge-file,#k-input,#seed-input,#probability-input,#trials-input,#door-probability-input,#rt-filter')];
+  controls.forEach(control=>control.disabled=true);
+  document.getElementById('download-btn').disabled=true;document.getElementById('print-btn').disabled=true;
+  lastRun=null;lastTargets=null;btn.disabled=true;btn.textContent='SEDANG MENGHITUNG…';
+  setStatus(`Menyusun daftar rumah terdekat dan menjalankan ${trials} ulangan simulasi.`);
+  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,20)));
+  try {
+    const targets=buildTargets(graphData);
+    const engine=buildInfluenceMasks(graphData,targets,seed,trials,probability,doorProbability);
+    const order=celfSelection(engine,30);
+    const selections=comparatorSelections(graphData,k,seed);selections.CELF=order.slice(0,k);
+    const results={};
+    for(const [name,sel] of Object.entries(selections)) results[name]=simulateMethod(engine,graphData,sel);
+    const options={seed,k,trials,probability,doorProbability};
+    renderResults(results,selections,targets,selections.CELF,options);
+    renderPrintReport(results,selections.CELF,targets,options);
+    lastTargets=targets;lastRun={results,selections,engine,...options};
+    setStatus(`Analisis selesai. ${k} penghubung CELF dipilih dari ${graphData.nodes.length} rumah; semua metode memakai ${trials} ulangan dan benih simulasi yang sama.`, 'success');
+    try{
+      saveLocalHistory({createdAt:new Date().toISOString(),k,seed,trials,probability,doorProbability,coverage60:results.CELF.coverage60});
+    }catch(historyError){
+      console.error(historyError);setStatus('Analisis selesai, tetapi riwayat lokal gagal disimpan: '+historyError.message,'error');
+    }
+  } catch(err) { console.error(err);setStatus('Analisis gagal: '+err.message,'error'); }
+  finally {controls.forEach(control=>control.disabled=false);btn.disabled=false;btn.textContent='JALANKAN ANALISIS';}
+}
+function csvEscape(v){const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function downloadCSV(){
+  if(!lastRun)return;
+  const rows=[['jenis','metode','urutan','id_rumah','rt','jumlah_tetangga','jangkauan_60_menit_persen','jangkauan_30_menit_persen','jangkauan_terisolasi_persen','ci95_bawah','ci95_atas','benih_acak','peluang_teruskan','ulangan','peluang_pintu_dijawab']];
+  for(const [method,sel] of Object.entries(lastRun.selections)){
+    const r=lastRun.results[method];
+    rows.push(['ringkasan',method,'','','','',r.coverage60.toFixed(3),r.coverage30.toFixed(3),r.isolated60.toFixed(3),r.ciLow.toFixed(3),r.ciHigh.toFixed(3),lastRun.seed,lastRun.probability,lastRun.trials,lastRun.doorProbability]);
+    sel.forEach((i,rank)=>{const node=graphData.nodes[i];rows.push(['penghubung',method,rank+1,node.id,node.rt,graphData.degrees[i],'','','','','',lastRun.seed,lastRun.probability,lastRun.trials,lastRun.doorProbability]);});
+  }
+  const csv='\ufeff'+rows.map(r=>r.map(csvEscape).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`hasil_simpul_siaga_k${lastRun.k}_seed${lastRun.seed}.csv`;a.click();URL.revokeObjectURL(url);
+}
+function readCSVFile(file,kind) {
+  const allowedTypes=['','text/csv','application/vnd.ms-excel'];
+  if(!/\.csv$/i.test(file.name)||!allowedTypes.includes(file.type.toLowerCase())){
+    setStatus(`${file.name}: pilih berkas CSV yang valid.`,'error');return;
+  }
+  if(file.size>5*1024*1024){setStatus(`${file.name}: ukuran berkas melebihi batas 5 MB.`,'error');return;}
+  const reader=new FileReader();
+  reader.onerror=()=>setStatus(`Berkas ${file.name} gagal dibaca: ${reader.error?reader.error.message:'kesalahan baca tidak diketahui'}.`,'error');
+  reader.onload=()=>{
+    const text=String(reader.result||'');
+    if(kind==='rumah'){
+      currentRumahCsv=text;document.getElementById('house-file-label').textContent=file.name;
+    }else{
+      currentHubCsv=text;document.getElementById('edge-file-label').textContent=file.name;
+    }
+    loadData(currentRumahCsv,currentHubCsv);
+  };
+  reader.readAsText(file);
+}
+document.getElementById('reset-btn').addEventListener('click',()=>{
+  document.getElementById('k-input').value=8;
+  document.getElementById('seed-input').value=42;
+  document.getElementById('probability-input').value=0.15;
+  document.getElementById('trials-input').value=200;
+  document.getElementById('door-probability-input').value=0.9;
+  document.querySelector('.advanced-settings').open=false;
+  document.getElementById('house-file').value='';
+  document.getElementById('edge-file').value='';
+  document.getElementById('house-file-label').textContent='Belum ada berkas';
+  document.getElementById('edge-file-label').textContent='Belum ada berkas';
+  currentRumahCsv='';
+  currentHubCsv='';
+  updateParameterDisplays();
+  renderCSVPreviews('','');
+  showErrors([]);
+  clearLoadedData();
+  setStatus('Unggah kedua berkas CSV untuk memulai analisis.');
+});
+document.getElementById('run-btn').addEventListener('click',runAnalysis);
+document.getElementById('download-btn').addEventListener('click',downloadCSV);
+document.getElementById('print-btn').addEventListener('click',()=>{if(lastRun)window.print();});
+document.getElementById('rt-filter').addEventListener('change',()=>renderGraph(lastRun?lastRun.selections.CELF:[]));
+document.getElementById('probability-input').addEventListener('input',updateParameterDisplays);
+document.getElementById('trials-input').addEventListener('input',updateParameterDisplays);
+document.getElementById('door-probability-input').addEventListener('input',updateParameterDisplays);
+document.getElementById('house-file').addEventListener('change',e=>{const file=e.target.files[0];if(file)readCSVFile(file,'rumah');});
+document.getElementById('edge-file').addEventListener('change',e=>{const file=e.target.files[0];if(file)readCSVFile(file,'hubungan');});
+setupGraphControls();
+updateParameterDisplays();
+renderCSVPreviews('','');
+clearLoadedData();
+setStatus('Unggah kedua berkas CSV untuk memulai analisis.');
+renderLocalHistory();
+</script>
+<script src="assets/app-shell.js"></script>
+</body>
+</html>

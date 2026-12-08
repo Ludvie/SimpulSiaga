@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyek | Simpul Siaga</title>
+  <link rel="stylesheet" href="assets/app-shell.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img class="brand-logo" src="assets/simpul-siaga-logo.svg" alt=""><div><h1>SIMPUL SIAGA</h1><p>Alat bantu pemilihan pemuda penghubung</p></div></div><div class="topmeta"><div><strong>MODE DEMO · TANPA SERVER</strong><span>Pengguna demo · Admin Desa</span></div><button type="button" class="demo-logout">Keluar</button></div></header>
+<nav class="app-nav" aria-label="Navigasi utama"><a href="dashboard.html" data-nav="dashboard.html"><span>⌂</span>Dashboard</a><a href="projects.html" data-nav="projects.html"><span>▦</span>Proyek</a><a href="datasets.html" data-nav="datasets.html"><span>▤</span>Data &amp; versi</a><a href="index.html" data-nav="index.html"><span>⌘</span>Analisis</a><a href="reports.html" data-nav="reports.html"><span>▧</span>Laporan</a><a href="users.html" data-nav="users.html"><span>♙</span>Pengguna &amp; peran</a></nav>
+<main class="page-content">
+  <section class="page-heading"><div><h1>Proyek</h1><p>Atur ruang kerja per wilayah. Buat, pilih, atau hapus proyek contoh lokal.</p></div><div class="heading-actions"><a class="secondary-action" href="dashboard.html">Dashboard</a></div></section>
+  <div data-message hidden></div>
+  <section class="surface" style="margin-bottom:17px">
+    <h2>Buat proyek demo</h2>
+    <form id="create-project-form" class="form-row">
+      <div class="form-field"><label for="project-name">Nama proyek</label><input id="project-name" name="name" required maxlength="70" placeholder="Contoh: Desa Melati"></div>
+      <div class="form-field"><label for="project-location">Wilayah</label><input id="project-location" name="location" required maxlength="90" placeholder="Kecamatan / kabupaten"></div>
+      <button class="primary-action" type="submit">＋ Tambah proyek</button>
+    </form>
+    <p class="small" style="margin:12px 0 0">Proyek disimpan di penyimpanan browser. Ini bukan penyimpanan bersama atau server.</p>
+  </section>
+  <section class="content-grid" id="project-list" aria-live="polite"></section>
+</main>
+<footer class="page-footer">Perubahan proyek pada halaman ini hanya berlaku untuk prototipe lokal.</footer>
+<script src="assets/app-shell.js"></script>
+</body>
+</html>

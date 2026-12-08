@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data &amp; Versi | Simpul Siaga</title>
+  <link rel="stylesheet" href="assets/app-shell.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img class="brand-logo" src="assets/simpul-siaga-logo.svg" alt=""><div><h1>SIMPUL SIAGA</h1><p>Alat bantu pemilihan pemuda penghubung</p></div></div><div class="topmeta"><div><strong>MODE DEMO · TANPA SERVER</strong><span>Pengguna demo · Admin Desa</span></div><button type="button" class="demo-logout">Keluar</button></div></header>
+<nav class="app-nav" aria-label="Navigasi utama"><a href="dashboard.html" data-nav="dashboard.html"><span>⌂</span>Dashboard</a><a href="projects.html" data-nav="projects.html"><span>▦</span>Proyek</a><a href="datasets.html" data-nav="datasets.html"><span>▤</span>Data &amp; versi</a><a href="index.html" data-nav="index.html"><span>⌘</span>Analisis</a><a href="reports.html" data-nav="reports.html"><span>▧</span>Laporan</a><a href="users.html" data-nav="users.html"><span>♙</span>Pengguna &amp; peran</a></nav>
+<main class="page-content">
+  <section class="page-heading"><div><h1>Data &amp; versi</h1><p>Kelola dataset rumah dan hubungan yang digunakan oleh analisis.</p></div><div class="heading-actions"><a class="primary-action" href="index.html">Unggah CSV di halaman analisis</a></div></section>
+  <div class="notice warning" style="margin-bottom:17px"><strong>Unggahan CSV belum disimpan sebagai versi proyek.</strong> Berkas hanya diproses di sesi browser dan tidak dikirim ke server.</div>
+  <section class="content-grid">
+    <article class="stat-card span-4"><span>Proyek terpilih</span><strong id="dataset-project-name" style="font-size:21px">—</strong><small>Dipilih di halaman Proyek</small></article>
+    <article class="stat-card span-4"><span>Dataset aktif</span><strong>—</strong><small>Belum ada dataset pada proyek ini</small></article>
+    <article class="stat-card span-4"><span>Format</span><strong style="font-size:21px">2 CSV</strong><small>rumah.csv dan hubungan.csv diperlukan</small></article>
+    <section class="surface span-12">
+      <h2>Riwayat versi dataset</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Versi</th><th>Nama dataset</th><th>Rumah</th><th>Hubungan</th><th>Dibuat</th><th>Status</th><th></th></tr></thead><tbody>
+        <tr><td colspan="7"><div class="empty-state">Belum ada versi data. Unggah kedua CSV dari halaman Analisis untuk memulai.</div></td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="surface span-6"><h2>Skema rumah.csv</h2><p class="small"><strong>Wajib:</strong> <code>id_rumah</code>, <code>rt</code>, <code>terisolasi</code>. ID rumah harus unik; RT tidak boleh kosong.</p></section>
+    <section class="surface span-6"><h2>Skema hubungan.csv</h2><p class="small"><strong>Wajib:</strong> <code>rumah_a</code>, <code>rumah_b</code>. Setiap rumah harus terdaftar dan hubungan ganda akan ditolak.</p></section>
+  </section>
+</main>
+<footer class="page-footer">CSV diproses di peramban dan tidak dikirim ke server.</footer>
+<script src="assets/app-shell.js"></script>
+</body>
+</html>
