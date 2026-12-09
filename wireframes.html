@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe Simpul Siaga</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#222;background:#f2f2f2}
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px}
+    .document{max-width:1280px;margin:0 auto}
+    h1{margin:0 0 8px;font-size:28px}
+    h2{margin:30px 0 10px;font-size:20px}
+    p{margin:6px 0 14px;line-height:1.5;color:#555}
+    .screen-index{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+    .screen-index a,.action{display:inline-block;padding:8px 11px;border:1px solid #555;border-radius:4px;background:#fff;color:#222;text-decoration:none}
+    .screen{scroll-margin-top:16px;margin-bottom:38px}
+    .frame{border:2px solid #333;background:#fff;min-height:520px;padding:14px;box-shadow:0 3px 0 #ccc}
+    .mock-topbar,.mock-nav,.row,.card-row,.mock-heading,.actions,.stats,.metrics,.three-col,.two-col,.role-row{display:flex;gap:10px;align-items:center}
+    .mock-topbar{min-height:56px;padding:8px;border:1px solid #555;justify-content:space-between}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:bold}
+    .logo{width:38px;height:38px;border:1px solid #555;display:grid;place-items:center;font-size:10px}
+    .mock-nav{flex-wrap:wrap;padding:9px 4px;border-bottom:1px solid #777}
+    .mock-nav span{padding:5px 8px;border:1px solid #aaa;font-size:12px}
+    .mock-nav .active{border-color:#222;background:#eee;font-weight:bold}
+    .mock-content{padding:16px 4px}
+    .mock-heading{justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+    .mock-heading h3{margin:0 0 5px}
+    .mock-heading p{margin:0;font-size:13px}
+    .mock-notice,.box,.card,.table,.map,.chart,.upload,.input,.empty,.login-panel{border:1px solid #777;background:#fafafa}
+    .mock-notice{padding:10px;margin:12px 0;font-size:13px}
+    .stats,.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+    .stat,.metric{min-height:70px;padding:10px;border:1px solid #777;background:#f7f7f7}
+    .stat strong,.metric strong{display:block;font-size:20px;margin-bottom:6px}
+    .two-col{align-items:stretch}
+    .two-col>.box,.two-col>.table{flex:1}
+    .three-col{align-items:stretch}
+    .three-col>.column{min-width:0}
+    .analysis-grid{display:grid;grid-template-columns:280px minmax(350px,1fr) 330px;gap:12px}
+    .column{padding:12px;border:1px solid #777;background:#fff}
+    .column h4{margin:0 0 10px}
+    .upload,.input,.empty{padding:10px;margin:8px 0}
+    .upload{min-height:58px}
+    .input{min-height:36px}
+    .button-placeholder{display:inline-block;padding:9px 12px;border:1px solid #444;background:#eee;margin:6px 5px 6px 0;font-size:12px}
+    .map{height:310px;display:grid;place-items:center;text-align:center;padding:15px;background:repeating-linear-gradient(0deg,#fafafa,#fafafa 31px,#eee 32px),repeating-linear-gradient(90deg,transparent,transparent 31px,#eee 32px)}
+    .chart{height:115px;display:grid;place-items:center;margin:10px 0}
+    .table{padding:10px;min-height:125px}
+    .table-lines{height:70px;margin-top:8px;background:repeating-linear-gradient(0deg,#f7f7f7,#f7f7f7 18px,#ddd 19px)}
+    .card-row{align-items:stretch}
+    .card{flex:1;min-height:100px;padding:12px}
+    .role-row .card{min-height:130px}
+    .login-frame{display:grid;place-items:center}
+    .login-panel{width:min(420px,100%);padding:28px;text-align:center;background:#fff}
+    .login-panel .logo{margin:0 auto 15px;width:64px;height:64px}
+    .login-panel .button-placeholder{margin-top:16px}
+    .small{font-size:12px;color:#666}
+    .label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666}
+    .foot{margin-top:14px;border-top:1px dashed #aaa;padding-top:10px;font-size:12px;color:#666}
+    @media(max-width:900px){
+      body{padding:12px}
+      .analysis-grid{grid-template-columns:1fr}
+      .stats,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .two-col,.card-row,.role-row{flex-direction:column}
+      .two-col>.box,.two-col>.table,.card{width:100%}
+      .frame{min-height:0}
+    }
+    @media print{
+      body{padding:0;background:#fff}
+      .screen-index{display:none}
+      .screen{break-after:page;margin:0 0 20px}
+      .frame{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+<main class="document">
+  <header>
+    <h1>Wireframe Simpul Siaga</h1>
+    <p>Sketsa low-fidelity untuk seluruh layar prototipe. Kotak dan label menunjukkan susunan konten, bukan tampilan visual final atau fitur yang sudah aktif.</p>
+  </header>
+  <nav class="screen-index" aria-label="Daftar wireframe">
+    <a href="#login">Login demo</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#projects">Proyek</a>
+    <a href="#datasets">Data &amp; versi</a>
+    <a href="#analysis">Analisis</a>
+    <a href="#reports">Laporan</a>
+    <a href="#users">Pengguna &amp; peran</a>
+  </nav>
+
+  <section class="screen" id="login">
+    <h2>1. Login demo</h2>
+    <div class="frame login-frame">
+      <div class="login-panel">
+        <div class="logo">LOGO</div>
+        <div class="label">Prototipe interaktif</div>
+        <h3>Selamat datang di Simpul Siaga</h3>
+        <p>Pengantar singkat tentang pemilihan penghubung dan simulasi informasi banjir.</p>
+        <div class="mock-notice">Mode demo. Tidak perlu akun atau kata sandi.</div>
+        <span class="button-placeholder">Masuk sebagai pengguna demo</span>
+        <p class="small">Catatan privasi dan batasan demo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="dashboard">
+    <h2>2. Dashboard</h2>
+    <div class="frame">
+      <div class="mock-topbar"><div class="brand"><div class="logo">LOGO</div>SIMPUL SIAGA</div><span class="small">Mode demo · Pengguna · Keluar</span></div>
+      <nav class="mock-nav"><span class="active">Dashboard</span><span>Proyek</span><span>Data &amp; versi</span><span>Analisis</span><span>Laporan</span><span>Pengguna &amp; peran</span></nav>
+      <div class="mock-content">
+        <div class="mock-heading"><div><h3>Selamat datang</h3><p>Ringkasan ruang kerja</p></div><div class="actions"><span class="button-placeholder">Kelola proyek</span><span class="button-placeholder">Mulai analisis</span></div></div>
+        <div class="mock-notice">Pemberitahuan bahwa ini lingkungan demonstrasi.</div>
+        <div class="stats">
+          <div class="stat"><strong>Total proyek</strong><span class="small">Jumlah proyek lokal</span></div>
+          <div class="stat"><strong>Proyek aktif</strong><span class="small">Status proyek</span></div>
+          <div class="stat"><strong>Dataset dimuat</strong><span class="small">Unggah dari Analisis</span></div>
+          <div class="stat"><strong>Analisis tersimpan</strong><span class="small">Riwayat browser</span></div>
+        </div>
+        <div class="two-col">
+          <div class="table"><strong>Proyek terbaru</strong><div class="table-lines"></div></div>
+          <div class="box" style="padding:12px"><strong>Akses cepat</strong><p class="small">Buat proyek · data · laporan · peran</p></div>
+        </div>
+        <div class="two-col" style="margin-top:12px">
+          <div class="box" style="padding:12px"><strong>Alur kerja</strong><p class="small">Pilih proyek, unggah data, jalankan analisis, tinjau laporan.</p></div>
+          <div class="box" style="padding:12px"><strong>Catatan prototipe</strong><p class="small">Batasan demo dan penyimpanan lokal.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="projects">
+    <h2>3. Proyek</h2>
+    <div class="frame">
+      <div class="mock-topbar"><div class="brand"><div class="logo">LOGO</div>SIMPUL SIAGA</div><span class="small">Mode demo · Keluar</span></div>
+      <nav class="mock-nav"><span>Dashboard</span><span class="active">Proyek</span><span>Data &amp; versi</span><span>Analisis</span><span>Laporan</span><span>Pengguna &amp; peran</span></nav>
+      <div class="mock-content">
+        <div class="mock-heading"><div><h3>Proyek</h3><p>Atur ruang kerja per wilayah</p></div><span class="button-placeholder">Dashboard</span></div>
+        <div class="box" style="padding:14px">
+          <strong>Buat proyek demo</strong>
+          <div class="two-col" style="margin-top:10px">
+            <div class="input">Nama proyek</div><div class="input">Wilayah</div><span class="button-placeholder">Tambah proyek</span>
+          </div>
+          <p class="small">Proyek disimpan di browser ini.</p>
+        </div>
+        <div class="card-row" style="margin-top:14px">
+          <div class="card"><strong>Nama proyek</strong><p class="small">Wilayah</p><p class="small">Dataset belum dimuat</p><span class="button-placeholder">Pilih</span><span class="button-placeholder">Hapus</span></div>
+          <div class="card"><strong>Nama proyek</strong><p class="small">Wilayah</p><p class="small">Dataset belum dimuat</p><span class="button-placeholder">Pilih</span><span class="button-placeholder">Hapus</span></div>
+          <div class="card"><strong>Nama proyek</strong><p class="small">Wilayah</p><p class="small">Dataset belum dimuat</p><span class="button-placeholder">Pilih</span><span class="button-placeholder">Hapus</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="datasets">
+    <h2>4. Data &amp; versi</h2>
+    <div class="frame">
+      <div class="mock-topbar"><div class="brand"><div class="logo">LOGO</div>SIMPUL SIAGA</div><span class="small">Mode demo · Keluar</span></div>
+      <nav class="mock-nav"><span>Dashboard</span><span>Proyek</span><span class="active">Data &amp; versi</span><span>Analisis</span><span>Laporan</span><span>Pengguna &amp; peran</span></nav>
+      <div class="mock-content">
+        <div class="mock-heading"><div><h3>Data &amp; versi</h3><p>Kelola dataset untuk analisis</p></div><span class="button-placeholder">Unggah CSV di Analisis</span></div>
+        <div class="mock-notice">CSV hanya diproses di sesi browser dan belum disimpan sebagai versi proyek.</div>
+        <div class="stats">
+          <div class="stat"><strong>Proyek terpilih</strong><span class="small">Nama proyek</span></div>
+          <div class="stat"><strong>Dataset aktif</strong><span class="small">Belum ada</span></div>
+          <div class="stat"><strong>Format: 2 CSV</strong><span class="small">Rumah dan hubungan</span></div>
+        </div>
+        <div class="table"><strong>Riwayat versi dataset</strong><div class="empty" style="text-align:center;margin-top:12px">Belum ada versi data</div></div>
+        <div class="two-col" style="margin-top:12px">
+          <div class="box" style="padding:12px"><strong>Skema rumah.csv</strong><p class="small">id_rumah · rt · terisolasi</p></div>
+          <div class="box" style="padding:12px"><strong>Skema hubungan.csv</strong><p class="small">rumah_a · rumah_b</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="analysis">
+    <h2>5. Analisis</h2>
+    <div class="frame">
+      <div class="mock-topbar"><div class="brand"><div class="logo">LOGO</div>SIMPUL SIAGA</div><span class="small">Mode demo · Keluar</span></div>
+      <nav class="mock-nav"><span>Dashboard</span><span>Proyek</span><span>Data &amp; versi</span><span class="active">Analisis</span><span>Laporan</span><span>Pengguna &amp; peran</span></nav>
+      <div class="mock-content analysis-grid">
+        <section class="column">
+          <h4>01 · Data &amp; Pengaturan</h4>
+          <div class="upload">Unggah data rumah CSV</div>
+          <div class="upload">Unggah hubungan antarwarga CSV</div>
+          <span class="button-placeholder">Kosongkan data</span>
+          <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="stat">Jumlah rumah</div><div class="stat">Hubungan</div>
+            <div class="stat">Jumlah RT</div><div class="stat">Rata-rata tetangga</div>
+          </div>
+          <div class="input">Jumlah penghubung (k)</div>
+          <div class="input">Benih acak</div>
+          <div class="input">Parameter lanjutan</div>
+          <span class="button-placeholder">Jalankan analisis</span>
+          <div class="mock-notice">Status unggahan atau analisis</div>
+        </section>
+        <section class="column">
+          <h4>02 · Peta Jaringan Rumah</h4>
+          <div class="row"><span class="input">Filter RT</span><span class="small">Legenda</span></div>
+          <div class="map">Area visualisasi jaringan rumah</div>
+          <div class="empty">Informasi titik rumah yang dipilih</div>
+        </section>
+        <section class="column">
+          <h4>03 · Hasil Analisis</h4>
+          <div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="metric">Jangkauan 30 menit</div><div class="metric">Jangkauan 60 menit</div>
+            <div class="metric">Rumah terisolasi terjangkau</div><div class="metric">Penghubung dipilih</div>
+          </div>
+          <div class="table"><strong>Perbandingan empat metode</strong><div class="table-lines"></div></div>
+          <div class="chart">Grafik jangkauan</div>
+          <div class="empty">Daftar penghubung dan rumah yang disisir</div>
+          <span class="button-placeholder">Unduh hasil CSV</span>
+          <span class="button-placeholder">Cetak laporan</span>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="reports">
+    <h2>6. Laporan &amp; riwayat</h2>
+    <div class="frame">
+      <div class="mock-topbar"><div class="brand"><div class="logo">LOGO</div>SIMPUL SIAGA</div><span class="small">Mode demo · Keluar</span></div>
+      <nav class="mock-nav"><span>Dashboard</span><span>Proyek</span><span>Data &amp; versi</span><span>Analisis</span><span class="active">Laporan</span><span>Pengguna &amp; peran</span></nav>
+      <div class="mock-content">
+        <div class="mock-heading"><div><h3>Laporan &amp; riwayat</h3><p>Eksekusi analisis yang tersimpan di browser ini</p></div><span class="button-placeholder">Jalankan analisis baru</span></div>
+        <div class="table"><strong>Riwayat analisis lokal</strong><p class="small">Tidak disinkronkan ke server</p><div class="table-lines"></div></div>
+        <div class="two-col" style="margin-top:14px">
+          <div class="box" style="padding:12px"><strong>Ekspor laporan</strong><p class="small">Buka Analisis untuk mencetak atau menyimpan PDF.</p></div>
+          <div class="box" style="padding:12px"><strong>Bagian laporan</strong><p class="small">Ringkasan, perbandingan metode, grafik, dan kartu siaga.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="users">
+    <h2>7. Pengguna &amp; peran</h2>
+    <div class="frame">
+      <div class="mock-topbar"><div class="brand"><div class="logo">LOGO</div>SIMPUL SIAGA</div><span class="small">Mode demo · Keluar</span></div>
+      <nav class="mock-nav"><span>Dashboard</span><span>Proyek</span><span>Data &amp; versi</span><span>Analisis</span><span>Laporan</span><span class="active">Pengguna &amp; peran</span></nav>
+      <div class="mock-content">
+        <div class="mock-heading"><div><h3>Pengguna &amp; peran</h3><p>Gambaran pembagian akses</p></div></div>
+        <div class="mock-notice">Ilustrasi saja. Login demo tidak mengatur izin.</div>
+        <div class="card-row role-row">
+          <div class="card"><strong>Admin Desa</strong><p class="small">Kelola proyek dan pengguna</p><span class="label">Peran contoh</span></div>
+          <div class="card"><strong>Operator</strong><p class="small">Unggah data dan jalankan simulasi</p><span class="label">Peran contoh</span></div>
+          <div class="card"><strong>Pembaca</strong><p class="small">Lihat ringkasan dan laporan</p><span class="label">Peran contoh</span></div>
+        </div>
+        <div class="table" style="margin-top:14px"><strong>Daftar pengguna demo</strong><div class="table-lines"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
